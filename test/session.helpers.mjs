@@ -84,7 +84,7 @@ export function makeProject(t, env = {}) {
       const server = serverOf(Number(name.slice(8)));
       if (server) stop(server.pid, "SIGKILL");
     }
-    rmSync(base, { recursive: true, force: true, maxRetries: 5 });
+    rmSync(base, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 });
   });
 
   const project = {

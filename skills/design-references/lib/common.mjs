@@ -93,7 +93,8 @@ export function readInput(arg) {
 
 /* Projects. ~/.taste is the global store and has no project.json, so it is never taken for a project. */
 
-const real = path => (existsSync(path) ? realpathSync(path) : resolve(path));
+// The native one also spells out short Windows names (RUNNER~1), which git never uses.
+const real = path => (existsSync(path) ? realpathSync.native(path) : resolve(path));
 /** This folder and every folder above it. */
 const upFrom = path => (dirname(path) === path ? [path] : [path, ...upFrom(dirname(path))]);
 

@@ -172,7 +172,7 @@ test("mixing keeps what they liked, drops what they didn't, and never loses a ke
   await refused("prototype-3-ground", /They disliked "The ground"/);
   await project.build({ recipes: [mix("prototype-2-line")] }, [4]);
   const brief = readFileSync(join(project.folder(4), "BRIEF.md"), "utf8");
-  assert.match(brief, /\*\*The line\.\*\* .*They liked this on another screen: .*prototypes\/2\/index\.html/, "its builder can see the part they liked");
+  assert.match(brief, /\*\*The line\.\*\* .*They liked this on another screen: .*prototypes[\\/]2[\\/]index\.html/, "its builder can see the part they liked");
   assert.equal(brief.match(/on another screen/g).length, 1);
 
   const job = project.begin(["open", "prototypes"]);

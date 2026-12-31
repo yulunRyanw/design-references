@@ -1273,8 +1273,12 @@ describe("which project this is", () => {
     const theirs = makeRepo(join(base, "theirs"), { ".taste/notes.jsonl": "{}\n" });
     makeRepo(join(base, "plain"));
     const { PATH } = process.env;
+    // Some computers, GitHub's among them, trust every folder in git's own settings.
+    const settings = { GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: join(base, "no-settings") };
+    const before = Object.fromEntries(Object.keys(settings).map(name => [name, process.env[name]]));
+    writeFileSync(settings.GIT_CONFIG_GLOBAL, "");
     for (const [name, value] of [["GIT_TEST_ASSUME_DIFFERENT_OWNER", "1"], ["PATH", base]]) {
-      process.env[name] = value;
+      Object.assign(process.env, settings, { [name]: value });
       try {
         for (const root of [theirs, join(base, "plain")]) {
           process.chdir(root);
@@ -1286,6 +1290,7 @@ describe("which project this is", () => {
       } finally {
         delete process.env.GIT_TEST_ASSUME_DIFFERENT_OWNER;
         process.env.PATH = PATH;
+        for (const [name, value] of Object.entries(before)) if (value === undefined) delete process.env[name]; else process.env[name] = value;
       }
     }
   });
