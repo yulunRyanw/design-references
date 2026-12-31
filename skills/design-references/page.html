@@ -1,0 +1,1714 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>References</title>
+<script nonce="__NONCE__">
+let theme = null;
+try { theme = JSON.parse(localStorage.getItem("taste-theme")); } catch { /* No storage here, so follow the system. */ }
+document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");
+</script>
+<style nonce="__NONCE__">
+/* The page is cold and flat so the pictures are the only thing with color. Greys lean slightly blue, edges are half a pixel, and nothing here has a color of its own. */
+:root{color-scheme:light;--bg:#fff;--ink:#1a1b1e;--grey:#62666d;--fill:rgba(15,17,26,.04);--press:rgba(15,17,26,.075);--ring:rgba(15,17,26,.52);--panel:#f5f6f7;--lift:#fff;--solid:#1a1b1e;--solid-hover:#33353a;--onsolid:#fff;--edge:rgba(0,0,0,.1);--hair:rgba(15,17,26,.2);
+--raise:0 0 0 var(--px) var(--hair),0 1px 1px rgba(15,17,26,.04);--float:0 0 0 var(--px) var(--hair),0 2px 4px rgba(15,17,26,.04),0 8px 24px rgba(15,17,26,.1);
+--px:1px;--out:cubic-bezier(.2,0,0,1)}
+@media(min-resolution:2dppx){:root{--px:.5px}}
+/* Type is five steps, and each one is a size, a line height and a weight together. Names and buttons are medium, the rest is regular, and nothing is bold.
+No letter spacing: the system font already closes itself up as it grows, so adding more squeezes the words. */
+:root{--face:-apple-system,BlinkMacSystemFont,"Inter Variable",Inter,"Segoe UI Variable Text","Segoe UI",sans-serif;--medium:500;--small:400 .8125rem/1.4 var(--face);--body:400 .875rem/1.45 var(--face);--head:var(--medium) .9375rem/1.35 var(--face);--ask:var(--medium) 1.0625rem/1.35 var(--face);--title:var(--medium) 1.25rem/1.3 var(--face)}
+@media(max-width:40em){:root{--title:var(--medium) 1.125rem/1.3 var(--face)}}
+/* a phone zooms the page when a field's text is under 16px, and the reasons match their field */
+@media(hover:none){:root{--body:400 1rem/1.4 var(--face)}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#08090a;--ink:#f7f8f8;--grey:#8a8f98;--fill:rgba(255,255,255,.05);--press:rgba(255,255,255,.1);--ring:rgba(255,255,255,.44);--panel:#111214;--lift:#191a1c;--solid:#e5e5e6;--solid-hover:#fff;--onsolid:#08090a;--edge:rgba(255,255,255,.1);--hair:rgba(255,255,255,.15);
+--raise:0 0 0 var(--px) var(--hair);--float:0 0 0 var(--px) var(--hair),0 8px 24px rgba(0,0,0,.5)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--body);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button,a,input{touch-action:manipulation}
+button{cursor:pointer;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+.grey{color:var(--grey)}
+/* Two corners: 6px for pictures, and round ends for anything you press. What floats adds its padding to the corner of what it holds. */
+.shot{display:block;position:relative;width:100%;border-radius:6px;background:var(--panel)}
+.shot img{display:block;width:100%;height:100%;border-radius:inherit;transition:opacity .15s ease-out,filter .15s ease-out}
+.shot::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 var(--px) var(--edge);pointer-events:none}
+:is(.ask figure,.ref,.sent,.trait,.thumbs,.tray)>img,.sent img{outline:var(--px) solid var(--edge);outline-offset:calc(-1*var(--px))}
+/* a picture that is taller or wider than its place shows its top, where a web page begins */
+.shot img,.ask figure img,.ref img,.sent img,.tray img,.trait img,.thumbs img{object-fit:cover;object-position:top}
+.pics{display:flex;gap:8px}
+.card{position:relative;flex:var(--r) 1 0;min-width:0;container-type:inline-size}
+.card .shot{aspect-ratio:var(--r);cursor:zoom-in}
+.card[data-v="-1"] .shot img{opacity:.26;filter:grayscale(1)}
+.card.open[data-v="-1"] .shot img{opacity:1;filter:none}
+/* A square mark means you can choose several. Inside one, a check is yours. */
+.tick{width:16px;height:16px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--ring);display:grid;place-items:center;flex:none;transition:background-color .12s ease-out,box-shadow .12s ease-out}
+.tick svg{width:12px;height:12px;stroke-width:2;opacity:0;transition:opacity .1s ease-out}
+[aria-pressed=true]>.tick,[data-done=true]>.tick{background:var(--solid);box-shadow:none;color:var(--onsolid)}
+[aria-pressed=true]>.tick svg,[data-done=true]>.tick svg{opacity:1}
+/* Like and dislike sit on the picture as one small bar, made of the same surface as everything else that floats */
+.acts,.mark{background:var(--lift);color:var(--ink);box-shadow:var(--float)}
+.mark{position:absolute;right:8px;bottom:8px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .12s ease-out}
+.card[data-v="1"] .mark,.card[data-v="-1"] .mark{opacity:1}
+.mark svg{width:14px;height:14px}
+.mark svg,.acts [aria-pressed=true] svg{fill:currentColor}
+.down svg{transform:rotate(180deg)}
+.acts{display:flex;gap:2px;padding:2px;border-radius:16px;opacity:0;transition:opacity .12s ease-out;pointer-events:none}
+.acts button{position:relative;width:36px;height:28px;border-radius:14px;display:grid;place-items:center;color:var(--grey);transition:background-color .12s ease-out,color .12s ease-out}
+.acts button::before{content:"";position:absolute;inset:-6px 0}
+.acts [aria-pressed=true]{background:var(--press);color:var(--ink)}
+.acts :focus-visible{outline-offset:-2px}
+.card:focus-within .acts,.card.on .acts,.card.open .acts{opacity:1;pointer-events:auto}
+.card:focus-within .mark,.card.on .mark,.card.open .mark{opacity:0}
+.set{border-radius:12px;padding:12px;margin:0 -12px 16px;transition:background-color .15s ease-out,box-shadow .15s ease-out}
+/* One line around everything they kept, so it shows from across the page */
+.set.kept{background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--solid)}
+.set .top{display:flex;align-items:center;gap:8px;min-height:32px;margin-bottom:8px}
+.set h2{flex:1;min-width:0;font:var(--head);display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}
+.set h2 span{font:var(--body);color:var(--grey);text-wrap:balance}
+/* Every button on the page is this one. Chosen is the same button a shade stronger, and only the way forward is solid. */
+.btn{position:relative;height:32px;padding:0 12px;border-radius:16px;font:var(--small);font-weight:var(--medium);display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;white-space:nowrap;background:var(--lift);box-shadow:var(--raise);transition:background-color .12s ease-out,color .12s ease-out,transform .15s ease-out}
+.btn::before{content:"";position:absolute;inset:-4px 0}
+.btn:active{transform:scale(.97)}
+.btn[aria-pressed=true]{background:linear-gradient(var(--press),var(--press)) var(--lift)}
+.btn.solid{background:var(--solid);color:var(--onsolid);box-shadow:none}
+.btn.solid:has(>svg){padding-inline-end:10px}
+/* The plus and the check share one place, and the two words are about as wide, so nothing moves when it's pressed */
+.keep{min-width:76px;gap:4px;padding-inline:8px 12px}
+.swap{display:grid;color:var(--grey)}.swap svg{grid-area:1/1;transition:opacity .12s ease-out}
+.swap svg:last-child{border-radius:50%;padding:2px;background:var(--solid);color:var(--onsolid)}
+.keep[aria-pressed=true] .swap svg:first-child,.keep[aria-pressed=false] .swap svg:last-child{opacity:0}
+@media(hover:hover){
+.card:hover .acts{opacity:1;pointer-events:auto}.card:hover .mark{opacity:0}
+.acts button:hover{background:var(--fill);color:var(--ink)}.acts [aria-pressed=true]:hover{background:var(--press)}
+.btn:hover{background:linear-gradient(var(--fill),var(--fill)) var(--lift)}
+.btn[aria-pressed=true]:hover{background:linear-gradient(var(--press),var(--press)),linear-gradient(var(--fill),var(--fill)) var(--lift)}
+.btn.solid:hover{background:var(--solid-hover)}}
+@media(forced-colors:active){button,input,textarea,.dock,.pop,.alert{border:1px solid!important}}
+@media(prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){transition:none!important;animation:none!important}}
+/* Space comes from one scale: 4 8 12 16 24 32 48 64. 8 goes between pictures, between controls and between a label and its thing, 24 and 32 between parts, 40 between sets, 64 between pictures and words.
+Every screen has the same left and right edge. Where there are words beside the pictures, they start on the same line too. A tint hangs outside the edge, so what it holds stays on it.
+The page is never wider than one and a half times its height, so a row of three pictures leaves room for the next one. */
+:root{--page:clamp(1080px,150vh,1600px);--gut:48px;--words:clamp(20rem,32%,25rem);--sheet:0px}
+html{scroll-padding-block:16px 80px}
+.wrap{max-width:calc(var(--page) + 2*var(--gut));margin:0 auto;padding:0 var(--gut) 112px}
+/* One line at the top: the way back hangs outside the edge, so the title starts where the pictures do */
+header{display:flex;align-items:flex-start;gap:8px;padding:16px 0 24px}
+.bar{display:contents}#theme{order:2;margin-inline-end:-8px}#back{margin-inline-start:-40px}
+h1{order:1;flex:1;min-width:0;padding-block:3px;font:var(--title);text-wrap:balance}
+h1 span{color:var(--grey);display:inline-block}
+/* a phrase that stays whole, so lines break between phrases first */
+b{display:inline-block;font-weight:inherit}h1:focus-visible{outline:none}
+.icon{position:relative;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--grey);transition:background-color .12s ease-out,color .12s ease-out}
+.icon::before{content:"";position:absolute;inset:-4px}
+.icon[hidden]{display:none}
+/* pictures: rows that fill the width. A row with too few to fill it stops at half the window */
+.pics{flex-direction:column}.line{display:flex;gap:8px}
+.line>*{flex:var(--r) 1 0;min-width:0}
+.hold{position:absolute;inset:8px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;pointer-events:none}
+.hold .acts{position:sticky;bottom:80px}
+input{width:100%;text-overflow:ellipsis;height:32px;padding:0 10px;border:0;border-radius:8px;background:var(--lift);outline:none;box-shadow:inset 0 0 0 var(--px) var(--hair);transition:box-shadow .12s ease-out}
+input:focus,input:focus-visible{outline:none;box-shadow:inset 0 0 0 1px var(--ring)}
+input::placeholder{color:var(--grey);opacity:1}
+.set .why{width:clamp(17rem,28%,20rem);opacity:0;visibility:hidden;transition:opacity .15s ease-out,visibility .15s,box-shadow .12s ease-out}
+.set.kept .why{opacity:1;visibility:visible}
+/* pictures beside words, and what you can do sits under the words */
+.split{display:grid;grid-template-columns:minmax(0,1fr) var(--words);gap:64px;align-items:start}
+.words{position:sticky;top:24px;display:flex;flex-direction:column}
+.words h2,.notes h2{font:var(--head);margin-bottom:8px}
+.words>input{margin-top:8px}
+.trait{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:6px 0}
+.trait img{width:36px;height:36px;border-radius:6px;display:block;transition:opacity .15s ease-out,filter .15s ease-out}
+.trait p{text-wrap:balance;transition:color .15s ease-out}
+.trait.no :is(p,b){color:var(--grey);text-decoration:line-through;text-decoration-thickness:1px}
+.trait.no img{opacity:.26;filter:grayscale(1)}
+/* the same button four times in a column is a lot of edges, so these only show theirs when you point */
+.trait .btn{margin-inline-end:-12px;color:var(--grey);background:none;box-shadow:none}
+.ask{--h:min(100dvh - 120px,860px)}
+.ask figure{margin:0;display:flex;gap:8px;align-items:flex-start;width:min(100%,calc(var(--h)*var(--r)))}
+/* times 100, because shares that add up to less than 1 don't fill the row */
+.ask figure img{flex:calc(var(--r)*100) 1 0;min-width:0;width:100%;height:auto;aspect-ratio:var(--r);border-radius:6px;display:block}
+.ask .stack{flex-direction:column}.ask .stack img{flex:none}
+.ask h2{font:var(--ask);margin:4px 0 0;text-wrap:balance}
+.ask small{font:var(--small);color:var(--grey);font-variant-numeric:tabular-nums}
+.opts{margin:12px -8px 0}
+.opt,.row{display:flex;align-items:flex-start;gap:10px;width:100%;padding:8px;border-radius:8px;text-align:start;text-wrap:balance;transition:background-color .12s ease-out}
+.opt .tick,.row .tick,.got .tick{margin-top:calc((1lh - 16px)/2)}
+.ref.chosen{width:min(100%,720px,62vh*var(--r));margin-bottom:40px}.ref{margin:0}.ref img{display:block;width:100%;aspect-ratio:var(--r);border-radius:6px}
+.ref figcaption{margin-top:8px;font-weight:var(--medium);text-wrap:balance}
+.got span:not(.tick),.ref span{display:block;font:var(--small);color:var(--grey)}
+.notes{display:grid;grid-template-columns:minmax(0,1fr) var(--words);gap:32px 64px;margin-top:40px}
+.notes:has(>:nth-child(3)){grid-template-columns:minmax(0,1fr) minmax(0,1fr) var(--words)}
+.got li{display:flex;gap:10px;padding:6px 0}.got li div{min-width:0;overflow-wrap:anywhere;text-wrap:balance}
+/* nothing to press in these lists, so the check and the minus stand alone */
+.got .tick,.got [data-done=true]>.tick{background:none;box-shadow:none;color:var(--grey)}.got .tick svg{width:16px;height:16px;stroke-width:1.5;opacity:1}
+.notes .grey,aside{font:var(--small);color:var(--grey);text-wrap:pretty}
+aside{max-width:56ch;margin-top:32px}
+.needs{display:flex;flex-wrap:wrap;gap:8px 20px;margin:-8px 0 24px}
+.needs li{display:flex;align-items:center;gap:8px;color:var(--grey);transition:color .15s ease-out}
+.needs .tick{width:14px;height:14px;border-radius:50%}.needs .tick svg{width:10px;height:10px;stroke-width:2.4}
+.needs [data-done=true]{color:var(--ink)}
+.notes .needs{display:grid;grid-template-columns:auto 1fr;gap:12px 24px;margin:6px 0 12px}
+.dock{position:fixed;inset-inline:12px;bottom:max(20px,env(safe-area-inset-bottom));width:fit-content;margin-inline:auto;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:6px;border-radius:22px;background:var(--lift);box-shadow:var(--float)}
+.dock[hidden]{display:none}
+/* the bar already has an edge, so the quiet button in it doesn't draw another */
+.dock .btn:not(.solid){background:none;box-shadow:none}
+/* a button on its own is the bar */
+.dock:where(:has(>.btn:only-child)){padding:0}
+.dock p{padding:0 4px 0 10px;font:var(--small);color:var(--grey);white-space:nowrap;font-variant-numeric:tabular-nums}
+.dock .tray+p{padding-inline-start:0}
+.tray{display:flex;gap:4px;padding-inline-start:4px}
+.tray img{width:28px;height:28px;border-radius:6px;display:block;flex:none;animation:in .2s var(--out)}
+@keyframes in{from{opacity:0;transform:scale(.9)}}
+/* beside the words the bar loses its shell. It stays in view when the words run long */
+@media(min-width:56.26em){
+.wrap:has(.split){padding-bottom:48px}
+.split .dock{position:sticky;inset:auto auto 0;width:auto;margin:auto -12px 0;padding:20px 12px;border-radius:0;box-shadow:none;justify-content:flex-start;background:linear-gradient(transparent,var(--bg) 20px);z-index:1}
+.split .dock .btn:not(.solid){background:var(--lift);box-shadow:var(--raise)}
+.split .hold .acts{bottom:16px}
+.wrap:has(.set .split){padding-bottom:112px}}
+/* the panel after a like or dislike, and the menus that ask what should be different */
+.pop{margin:0;border:0;color:inherit;position:fixed;inset:auto;width:min(320px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;padding:4px;border-radius:12px;background:var(--lift);box-shadow:var(--float)}
+.pop h3{font:var(--small);font-weight:var(--medium);padding:8px 8px 6px}.pop h3 span{font-weight:400}
+.row:focus-visible{outline-offset:-2px}
+.say{position:relative;margin-top:4px}.say input{padding:0 40px 0 8px;height:36px}
+.say button{position:absolute;inset-inline-end:6px;top:6px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--solid);color:var(--onsolid);transition:opacity .12s ease-out}
+.say button::before{content:"";position:absolute;inset:-6px}
+.say button svg{width:14px;height:14px}
+.say input:placeholder-shown+button{opacity:0;visibility:hidden}
+#tip{position:fixed;inset:auto;margin:0;border:0;padding:4px 8px;border-radius:6px;font:var(--small);display:none;gap:8px;align-items:center;background:var(--lift);color:var(--ink);box-shadow:var(--float);pointer-events:none}
+#tip:popover-open{display:flex}
+#tip kbd,.btn kbd{font:inherit;font-weight:400;opacity:.6}
+#big{border:0;padding:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;overflow:hidden;background:var(--bg);color:inherit}
+#big[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#big::backdrop{background:none}
+#big:focus-visible,#big .page:focus-visible{outline:none}
+#big figure{margin:0;min-height:0;display:grid;place-items:center;padding:48px var(--gut) 0;cursor:zoom-out}
+#big img{max-width:100%;max-height:calc(100dvh - 120px);border-radius:6px;display:block}
+/* a whole web page is shown at a size you can read, and scrolls under the close button */
+#big .page{margin-top:48px;padding-top:0;overflow:auto;place-items:start center}#big .page img{width:min(100%,1080px);max-height:none}
+#big .icon{position:fixed;top:8px;inset-inline-end:calc(var(--gut) - 8px)}
+#big footer{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px var(--gut)}
+#big footer>p{max-width:60ch;text-wrap:pretty}#big footer>p span{display:block;font:var(--small)}
+#big footer>div{display:flex;gap:8px;flex:none}
+#big footer a{color:inherit;text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:var(--ring)}
+#big .btn[aria-pressed=true] svg{fill:currentColor}
+/* the ending: one kept set, made of everything they chose, and one thing left to do */
+[data-step=sent] .wrap{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-block:64px;text-align:center}
+[data-step=sent] :is(header,main,.sent){display:contents}
+[data-step=sent] .bar{display:flex;position:absolute;top:16px;inset-inline:0;width:min(100% - 2*var(--gut),var(--page));margin-inline:auto}[data-step=sent] #theme{margin-inline-start:auto}
+[data-step=sent] h1{order:2;flex:none;margin-top:24px;padding:0}[data-step=sent] h1 span{display:block}
+.sent>*{order:3}.sent .set{order:1;margin:0;padding:0;background:none;box-shadow:none;width:min(560px,100%)}
+.sent .line{justify-content:center}.sent img{display:block;width:100%;aspect-ratio:var(--r);border-radius:6px}.sent .few>*{max-width:calc(var(--r)*240px)}
+.sent>p{max-width:46ch;margin-top:8px;color:var(--grey);text-wrap:balance}
+.sent>.btn{margin-top:24px}
+.sent [role=status]{min-height:32px;margin-top:24px;display:grid;place-items:center;color:var(--ink)}
+/* one quiet field at the end of a step */
+.own{width:min(100%,25rem);margin-top:8px}.own.apart{margin-top:40px}
+/* two readings: each one is a set, with its words inside it */
+.set .split{gap:32px}
+/* pointing at a line steps back the pictures that aren't about it */
+.card.aside:not([data-v="-1"]) .shot img{opacity:.4}
+/* the finished screen beside the reference for each part */
+.part .opt{width:min(calc(100% + 16px),calc(27rem + 16px));margin:8px -8px 0}
+.part .opt b{display:block;font-weight:var(--medium)}.part .opt[aria-pressed=false] div{color:var(--grey)}
+/* what the tool believes, and what they say about it */
+.rules+.rules{margin-top:56px}.rules>h2{font:var(--ask);margin-bottom:24px}.rules>h2 span{color:var(--grey);font:var(--body)}
+.rule{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 64px;align-items:start}.rule+.rule{margin-top:32px;padding-top:32px;box-shadow:0 calc(-1*var(--px)) var(--hair)}
+.rule h3{font:var(--head);max-width:60ch;text-wrap:pretty}.rule h3 span{font:var(--body);color:var(--grey);white-space:nowrap}
+.rule[data-answer=wrong] h3{color:var(--grey);text-decoration:line-through;text-decoration-thickness:1px}
+.because{margin-top:4px;display:grid;gap:4px;max-width:60ch}.because span{font:var(--small);color:var(--grey);white-space:nowrap}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.thumbs img{display:block;width:64px;height:64px;border-radius:6px;background:var(--panel)}
+/* the buttons are centered on the first line of the rule */
+.answers{display:flex;flex-wrap:wrap;gap:8px;margin-top:-6px}
+.empty{max-width:60ch;color:var(--grey);text-wrap:pretty}
+/* the wait. While the agent works, light passes slowly over the pictures they chose */
+.live :is(img,.blank){animation:look 7s ease-in-out infinite;animation-delay:calc(var(--turn)*7s - 7s)}
+@keyframes look{0%,100%{opacity:1}50%{opacity:.5}}
+.blank{aspect-ratio:var(--r);border-radius:6px;background:var(--press)}
+.sent textarea{width:min(560px,100%);height:88px;margin-top:24px;padding:8px 10px;border:0;border-radius:8px;background:var(--lift);font:var(--small);color:inherit;resize:none;outline:none;box-shadow:inset 0 0 0 1px var(--ring)}
+/* news that can't wait, such as a save that failed */
+.alert{position:fixed;inset-inline:12px;bottom:max(20px,env(safe-area-inset-bottom));width:fit-content;margin-inline:auto;z-index:21;display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 6px 6px 16px;border-radius:22px;background:var(--lift);box-shadow:var(--float);font:var(--small)}
+.alert[hidden]{display:none}.alert p:last-child{padding-inline-end:10px}
+.dock:not([hidden])~.alert{bottom:calc(max(20px,env(safe-area-inset-bottom)) + 52px)}
+@media(hover:hover){.tab:hover{background:var(--fill);color:var(--ink)}.tab[aria-current=true]:hover{background:var(--press)}.icon:hover{background:var(--fill);color:var(--ink)}.another:hover{color:var(--ink)}.opt:hover,.row:hover{background:var(--fill)}:is(.trait,.dock) .btn:not(.solid):hover{background:var(--fill);color:var(--ink)}#big footer a:hover{color:var(--ink)}}
+::view-transition-group(pic){animation-duration:.28s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.15s}
+/* a set from a field they never saw, picked for something they always look for */
+.set h2 .fresh{flex-basis:100%;margin-top:2px;font:var(--small)}.fresh b{color:var(--ink)}
+/* one thing they never mentioned, shown rather than told */
+.tip{display:grid;grid-template-columns:minmax(0,1fr) var(--words);gap:12px 64px;align-items:start;margin-bottom:56px}
+.tip .pair{display:flex;gap:8px;max-width:600px}.tip .ref{flex:var(--r) 1 0;min-width:0}.tip .words{position:static}.tip figcaption{font:var(--small);color:var(--grey)}
+.tip h2{grid-column:1/-1;font:var(--head)}.tip b{font-weight:var(--medium)}.tip p{text-wrap:pretty}.tip p.grey{font:var(--small);margin-top:8px}.tip .answers{margin-top:16px}
+/* what they look for */
+.looks ul{display:grid;gap:12px;max-width:60ch}.looks li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px}
+.looks li b{font-weight:var(--medium)}.looks li span{color:var(--grey);font-variant-numeric:tabular-nums}.looks li p{grid-column:1/-1;font:var(--small);color:var(--grey)}
+.looks>p{margin-top:24px;max-width:60ch;font:var(--small);text-wrap:pretty}
+.row>svg{margin-top:calc((1lh - 16px)/2);color:var(--grey)}
+@media(max-width:56em){.tip{grid-template-columns:minmax(0,1fr);gap:12px}}
+/* an open question: what it is, and who answers it */
+.set .open{margin-bottom:12px}.set .open h2{display:block}.open p{color:var(--grey);max-width:64ch;text-wrap:pretty}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:840px;margin-bottom:8px}
+.way{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;align-content:start;padding:10px 12px;border-radius:10px;text-align:start;background:var(--lift);box-shadow:var(--raise);transition:background-color .12s ease-out,box-shadow .12s ease-out}
+.way .tick{border-radius:50%;align-self:start;margin-top:calc((1lh - 16px)/2)}.sent .set.kept{box-shadow:none}.way b{font-weight:var(--medium)}.way>span:last-child{grid-column:2;font:var(--small);color:var(--grey)}
+.way[aria-pressed=true]{background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--solid)}
+.gaps .shot img{transition:opacity .15s ease-out}.gaps[data-is=leave] .shot img{opacity:.35}
+/* their own words, and what's wrong when they want new pictures */
+.tell{max-width:840px;margin-bottom:12px}.wrongs{display:none;padding:12px 0 8px}.gaps[data-is=again] .wrongs{display:block}.wrongs>p{margin-bottom:4px}.wrongs .opt{margin-inline:-8px;width:calc(100% + 16px)}
+.avoided{color:var(--grey);text-wrap:pretty}.avoided span{color:var(--ink)}main>.avoided{margin-bottom:16px}
+.another{position:relative;display:block;margin-top:4px;color:var(--grey);font:var(--small);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--ring)}.another::before{content:"";position:absolute;inset:-10px -8px}
+/* what the agent did, and what it is doing */
+#work{display:grid;gap:8px;width:min(420px,100%);margin-block:16px;text-align:start}
+#work li{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:10px;align-items:start;color:var(--grey)}#work li:last-child{color:var(--ink)}
+#work svg,.spin{width:16px;height:16px;margin-top:calc((1lh - 16px)/2)}
+.spin{display:block;box-sizing:border-box;padding:2px}.spin::before{content:"";display:block;box-sizing:border-box;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--hair);border-top-color:var(--ink);animation:spin 1s linear infinite}
+#work time{font-variant-numeric:tabular-nums;color:var(--grey)}
+@keyframes spin{to{transform:rotate(1turn)}}
+/* prototypes: one fills the page and works, and the numbers switch between them */
+.tabs{display:flex;flex-wrap:wrap;gap:2px;margin:-8px 0 16px -8px}
+.tab{position:relative;min-width:32px;height:32px;padding:0 12px;border-radius:16px;font:var(--small);font-weight:var(--medium);color:var(--grey);font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background-color .12s ease-out,color .12s ease-out}
+.tab[aria-current=true]{background:var(--press);color:var(--ink)}
+/* a kept one shows on its number too, so it can be found again */
+.tab svg{width:14px;height:14px;padding:2px;border-radius:50%;stroke-width:2.4;background:var(--solid);color:var(--onsolid)}
+.stage{position:relative;overflow:hidden;border-radius:6px;background:var(--panel);aspect-ratio:var(--r)}
+.stage iframe{position:absolute;inset:0 auto auto 0;border:0;width:var(--w);height:var(--h);transform-origin:0 0;background:#fff;opacity:0;transition:opacity .15s ease-out}.stage iframe.on{opacity:1}
+.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.stage::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 var(--px) var(--edge);pointer-events:none}
+.proto .open-it{color:inherit;font:var(--small);text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:var(--ring)}
+.proto .open-it[hidden]{display:none}
+/* the screen and its parts are in view together, so a part can be judged while looking at it */
+.proto{--side:17rem;display:grid;grid-template-columns:minmax(0,1fr) var(--side);gap:0 32px;align-items:start}.proto>.top{grid-column:1/-1}
+.proto .stage{width:min(100%,(100dvh - 244px)*var(--r));justify-self:start}
+.proto.tall{--side:var(--words);column-gap:64px}.proto.tall .stage{justify-self:center;width:min(100%,390px,(100dvh - 244px)*var(--r))}
+.bits>p{color:var(--grey);margin-bottom:4px}
+.bits ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,22rem),1fr));gap:4px 48px}
+.bit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:8px 0}
+.bit b{display:block;font-weight:var(--medium)}.bit span{color:var(--grey);text-wrap:pretty}
+.bit .pair{display:flex;gap:2px;margin-inline-end:-8px}.bit .icon[aria-pressed=true]{background:var(--press);color:var(--ink)}.bit .icon[aria-pressed=true] svg{fill:currentColor}
+.bit input{grid-column:1/-1}
+.bits>input{width:min(100%,25rem);margin-top:12px}
+.all{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--col)),1fr));gap:8px 24px}
+.all .set{margin:0 -12px;display:grid;grid-template-rows:subgrid;grid-row:span 2}.all .top{align-self:end}.all .shot{aspect-ratio:var(--r)}.all .shot img{object-position:top}
+@media(max-width:56em){.proto,.proto.tall{grid-template-columns:minmax(0,1fr);row-gap:24px}.proto>.top{margin-bottom:-12px}.proto .stage,.proto.tall .stage{width:100%}.proto.tall .stage{width:min(100%,390px)}}
+@media(max-width:40em){.proto>.top h2{flex-basis:100%}.proto .open-it{margin-inline-end:auto}}
+/* fingers need more room than a mouse */
+@media(hover:none){.btn kbd{display:none}.btn{height:40px;padding-inline:16px;border-radius:20px;font-size:.9375rem}.keep{min-width:92px;padding-inline:12px 16px}.btn::before{inset:-2px 0}.dock{border-radius:26px}
+.acts{border-radius:22px}.acts button{width:44px;height:40px;border-radius:20px}.acts button::before{inset:-2px 0}
+input,.say input{height:44px}.say button{top:8px;width:28px;height:28px}.say button::before{inset:-8px}.icon{width:40px;height:40px}.icon::before{inset:-2px}h1{padding-block:7px}.row,.opt{padding-block:11px}}
+@media(min-width:40.01em){.set .few>*,.split .few>*{max-width:calc(var(--r)*50vh)}.gaps .few>*{max-width:calc(var(--r)*40vh)}
+/* the large view makes room for its panel */
+#big:has(.pop:popover-open) figure{padding-inline-end:calc(var(--gut) + 344px)}}
+/* breaks where the picture beside the words would be too small to answer about */
+@media(max-width:56.25em){:root{--gut:24px}#back{margin-inline-start:-8px}.split,.notes,.notes:has(>:nth-child(3)){grid-template-columns:minmax(0,1fr);gap:32px}.words{position:static}.ask{--h:42vh}.ask .stack{flex-direction:row;width:100%}.ask .stack img{flex:calc(var(--r)*100) 1 0}
+.rule{grid-template-columns:minmax(0,1fr)}.answers{margin-top:0}body:has(.split .dock:not([hidden])) .alert{bottom:calc(max(20px,env(safe-area-inset-bottom)) + 52px)}
+/* a comparison only works when both pictures are in view */
+.part .pics{overflow:visible}.part .pics .line{display:flex;gap:8px;width:100%}.part .pics .line>*{flex:var(--r) 1 0;width:auto}.part :is(.line .shot,.ref img){height:auto;aspect-ratio:var(--r)}}
+@media(max-width:40em){:root{--gut:16px}html{scroll-padding-bottom:80px}
+header{padding:8px 0 16px}.needs{margin-top:0}.ways{grid-template-columns:1fr}.split{gap:24px}.ask{--h:30vh}
+.set{border-radius:0;margin:0 -16px 8px;padding:12px 16px}.set.kept{box-shadow:inset 0 1.5px var(--solid),inset 0 -1.5px var(--solid)}.sent .set.kept{box-shadow:none}.set .top{flex-wrap:wrap}.set .why{display:none;order:3;width:100%}.set.kept .why{display:block}
+/* one strip per set, all one height, with the next picture showing at the edge */
+.pics{flex-direction:row;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px;padding:0 16px;scroll-padding:16px;scrollbar-width:none}.pics .line{display:contents}
+.pics .line>*{flex:none;width:min(84vw,calc(var(--strip,220px)*var(--r)));scroll-snap-align:start}.line .shot,.ref img{height:var(--strip,220px);aspect-ratio:auto}.hold .acts{bottom:0}
+.dock{bottom:max(16px,env(safe-area-inset-bottom))}.dock .long{display:none}.dock:has(>.long+.btn:last-child){padding:0}
+.tray img+img{margin-inline-start:-16px;box-shadow:0 0 0 2px var(--lift)}
+/* the panel is a sheet, and the picture it asks about moves up to sit above it */
+.pop{inset:auto 0 0;width:100%;max-width:none;max-height:60dvh;padding:8px 8px max(8px,env(safe-area-inset-bottom));border-radius:16px 16px 0 0}
+body:has(>.pop:popover-open){padding-bottom:var(--sheet)}html:has(body>.pop:popover-open){scroll-padding-bottom:0}.card.open{scroll-margin:12px 16px calc(var(--sheet) + 12px)}.pics:has(.open){scroll-snap-type:none}
+#big:has(.pop:popover-open){grid-template-rows:calc(100dvh - var(--sheet)) auto}#big:has(.pop:popover-open) :not(.page)>img{max-height:calc(100dvh - var(--sheet) - 72px)}
+#big img{max-height:calc(100dvh - 192px)}#big footer{flex-direction:column;align-items:stretch;gap:16px;padding-block:16px max(16px,env(safe-area-inset-bottom))}#big footer .btn{flex:1}
+.sent .pics{margin:0;padding:0;flex-direction:column;overflow:visible}.sent .pics .line{display:flex}.sent .pics .line>*{flex:var(--r) 1 0;width:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="bar"><button class="icon" id="back" aria-label="Go back" data-tip="Go back"></button><button class="icon" id="theme" aria-label="Switch background"></button></div><h1 id="title" tabindex="-1"></h1></header>
+<main id="main"></main>
+</div>
+<div class="dock" id="dock" role="region" aria-label="Next step"></div>
+<div class="alert" id="alert" role="status" hidden></div>
+<div class="pop" id="pop" popover="manual"></div>
+<div id="tip" popover="manual" role="tooltip"></div>
+<dialog id="big" tabindex="-1" aria-label="Large view"></dialog>
+<script id="boot" type="application/json">__BOOT__</script>
+<script nonce="__NONCE__">
+const ICONS = {
+  up: '<path d="M5.2 7.2 7.7 2.7c.9 0 1.6.7 1.6 1.6v2.2h2.9c.8 0 1.4.7 1.3 1.5l-.7 4.1c-.1.7-.7 1.2-1.3 1.2H5.2zm0 0H2.8v6.1h2.4"/>',
+  add: '<path d="M8 3.5v9M3.5 8h9"/>',
+  wait: '<path d="M4 8h8"/>',
+  check: '<path d="m3.5 8.5 3 3 6-7"/>',
+  next: '<path d="M3.5 8h9M9 4.5 12.5 8 9 11.5"/>',
+  back: '<path d="M12.5 8h-9M7 4.5 3.5 8 7 11.5"/>',
+  close: '<path d="m4 4 8 8M12 4l-8 8"/>',
+  not: '<path d="M4.75 8h6.5"/>',
+  theme: '<circle cx="8" cy="8" r="5.25"/><path d="M8 2.75a5.25 5.25 0 0 1 0 10.5z" fill="currentColor" stroke="none"/>',
+};
+const $ = selector => document.querySelector(selector);
+const $$ = selector => [...document.querySelectorAll(selector)];
+const [main, dockBar, pop, tip, big, alertBar] = ["#main", "#dock", "#pop", "#tip", "#big", "#alert"].map($);
+const calm = matchMedia("(prefers-reduced-motion:reduce)");
+const touch = matchMedia("(hover:none)");
+const phone = matchMedia("(max-width:40em)");
+const roomy = matchMedia("(min-width:56.26em)");
+
+/* Building the page. Text always becomes a text node, so nothing in the data can turn into markup. */
+const svg = name => {
+  const template = document.createElement("template");
+  template.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true">${ICONS[name]}</svg>`;
+  return template.content.firstChild;
+};
+/* Only what is shown gets curly quotes. What goes back to the script stays exactly as it came. */
+const curly = text => text.replace(/"([^"]*)"/g, "“$1”").replace(/'/g, "’");
+function el(tag, props = {}, ...kids) {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(props)) {
+    if (name.startsWith("on")) node.addEventListener(name.slice(2), value);
+    else if (name === "css") for (const [key, x] of Object.entries(value)) node.style.setProperty(key, x);
+    else if (name.startsWith("aria-")) node.setAttribute(name, value);
+    else if (value === true) node.setAttribute(name, "");
+    else if (value != null && value !== false) node.setAttribute(name, value);
+  }
+  node.append(...kids.flat().filter(kid => kid != null && kid !== false).map(kid => (typeof kid === "string" ? curly(kid) : kid)));
+  return node;
+}
+/* A phrase stays whole, so a line breaks between phrases first. */
+function phrases(text) {
+  const parts = text.split(/(?<=,) /);
+  return parts.length > 1 && parts.every(part => part.length < 37) ? parts.flatMap((part, i) => [i ? " " : null, el("b", {}, part)]) : text;
+}
+const sentence = text => (/[.!?…]$/.test(text.trim()) ? text.trim() : `${text.trim()}.`);
+const count = (n, one, many) => `${n}\u00a0${n === 1 ? one : many}`;
+const tick = name => el("span", { class: name ? "tick out" : "tick" }, svg(name || "check"));
+const title = (dark, grey) => $("#title").replaceChildren(el("b", {}, dark), ...(grey ? [" ", el("span", {}, grey)] : []));
+const field = (label, value, onchange, more = {}) =>
+  el("input", { type: "text", maxlength: 2000, "aria-label": label, value, oninput: event => onchange(event.target.value), ...more });
+const onEnter = act => event => {
+  if (event.key !== "Enter" || event.isComposing) return;
+  event.preventDefault();
+  act();
+};
+
+/* What is on screen */
+const opened = JSON.parse($("#boot").textContent);
+const LIVE = opened.mode === "live";
+let boot, mine; // one step as the server sent it, and what they chose on it
+let latest = opened; // the newest step the server has told us about
+let view; // "step", "waiting", "copy", "done" or "ended"
+let page = 0; // which question, when the step is the whys
+let shown = 0; // which prototype fills the page, or -1 for all of them
+let ahead = []; // the steps they came back from
+let revised = false; // they are changing a step that was already finished
+let passed = 0; // steps up to this one were made from choices that have changed since
+let queued = null; // a step that arrived while nobody was looking
+let unread = false; // they haven't come back to this window since the step arrived
+
+const blank = () => ({ rev: 0, moved: null, kept: [], setNote: {}, v: {}, pick: {}, note: {}, seen: [], none: null, tip: null, brought: "", choose: null, off: [], leave: [], again: [], wrong: {}, own: {}, add: "", why: {}, fix: {}, answers: {}, said: "", clicks: 0 });
+const picture = id => boot.pictures[id];
+/* No phone screen is this tall, so it's a capture of a whole web page. It would be a sliver, so only its top shows until it's opened large. */
+const isPage = id => picture(id).w / picture(id).h < .42;
+const ratio = id => (isPage(id) ? .75 : picture(id).w / picture(id).h);
+const groups = () => boot.step.sets || boot.step.readings || boot.step.gaps || [];
+const judged = () => (boot.step.prototypes ? boot.step.prototypes.flatMap(({ parts }) => parts.map(({ id }) => id)) : groups().flatMap(group => group.pictures));
+const liked = () => judged().filter(id => mine.v[id] === 1);
+
+function take(step) {
+  boot = step;
+  revised = false;
+  const draft = unsaved.get(step.n) || stored.get(draftKey(step.n));
+  const ownDraft = draft && draft.rev > (step.choices?.rev || 0);
+  mine = ownDraft ? (unsaved.get(step.n) || { ...blank(), ...draft }) : { ...blank(), ...structuredClone(step.choices) };
+  if (ownDraft && LIVE) unsaved.set(step.n, mine);
+  for (const id of judged()) {
+    const before = boot.votes?.[id];
+    if (!before || id in mine.v) continue;
+    mine.v[id] = before.v;
+    if (before.pick?.length) mine.pick[id] = before.pick;
+    if (before.note) mine.note[id] = before.note;
+  }
+  // "You choose" in the chat hands over everything they liked nothing for.
+  if (boot.kind === "gaps" && mine.moved === "leave") mine.leave = boot.step.gaps.filter(gap => isLeft(gap) || !settled(gap)).map(gap => gap.need);
+  for (const part of boot.step.parts || []) mine.fix[part.id] ??= !step.choices;
+  shown = Math.max(0, (boot.step.prototypes || []).findIndex(({ id }) => mine.kept.includes(id)));
+  page = Math.max(0, (boot.step.questions || []).filter(question => mine.why[question.id]).length - 1);
+  return ownDraft;
+}
+
+/* Saving. A change waits in `unsaved` until the server confirms it, and the page only says what is true. */
+const unsaved = new Map();
+let saveTimer, alertTimer, sending, failures = 0;
+let offersCopy = false;
+let leaving = false; // they moved on, and the server hasn't confirmed it yet
+/* A browser can refuse storage to a file or a private window. The page works without it. */
+const stored = {
+  get(key) { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } },
+  set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { return; } },
+  drop(key) { try { localStorage.removeItem(key); } catch { return; } },
+};
+const draftKey = n => `taste:${opened.session}:${n}`;
+
+function change() {
+  leaving = false;
+  if (mine.moved) {
+    mine.moved = mine.none = null;
+    revised = true;
+    passed = Math.max(passed, latest.n);
+  }
+  save();
+}
+function click() {
+  mine.clicks++;
+  change();
+}
+function save() {
+  mine.rev++;
+  stored.set(draftKey(boot.n), mine);
+  if (!LIVE) return;
+  unsaved.set(boot.n, mine);
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(send, 150);
+}
+const post = (n, choices, more) =>
+  fetch(`choices?n=${n}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(choices), ...more });
+async function ask(request) {
+  try {
+    const response = await request();
+    return response.ok ? await response.json() : null;
+  } catch {
+    return null; // The server is gone or restarting. Whoever asked says so and tries again.
+  }
+}
+function send() {
+  clearTimeout(saveTimer);
+  sending ??= sendAll().finally(() => { sending = null; });
+  return sending;
+}
+async function sendAll() {
+  while (unsaved.size) {
+    const [n, choices] = unsaved.entries().next().value;
+    const rev = choices.rev;
+    const answer = await ask(() => post(n, choices, { signal: AbortSignal.timeout(8000) }));
+    if (!answer?.ok) return notSaved();
+    // Another tab went further with this step. What they do here now is newer.
+    if (answer.rev > choices.rev) choices.rev = answer.rev + 1;
+    else if (choices.rev === rev) {
+      unsaved.delete(n);
+      stored.drop(draftKey(n));
+    }
+  }
+  if (failures) allSaved();
+  if (leaving) movedOn();
+}
+/* The script only takes pasted choices from a finished step, so the button comes once they have moved on. */
+const canCopy = () => !!mine.moved && view !== "copy";
+function sayNotSaved() {
+  offersCopy = canCopy();
+  notify("Not saved yet. Still trying.", offersCopy && "Copy my choices", copyInstead);
+}
+function notSaved() {
+  if (!failures || offersCopy !== canCopy()) sayNotSaved();
+  failures++;
+  saveTimer = setTimeout(send, Math.min(1000 * 2 ** failures, 15000));
+}
+function allSaved() {
+  failures = 0;
+  notify("Saved.");
+  alertTimer = setTimeout(() => { alertBar.hidden = true; }, 2000);
+}
+function notify(text, label, act) {
+  clearTimeout(alertTimer);
+  alertBar.replaceChildren(el("p", {}, text), ...(label ? [el("button", { class: "btn", onclick: act }, label)] : []));
+  alertBar.hidden = false;
+}
+
+/* Copying, for when there is no server to save to */
+async function copy() {
+  try {
+    await navigator.clipboard.writeText(JSON.stringify({ taste: 1, session: boot.session, n: boot.n, choices: mine }));
+    return true;
+  } catch {
+    return false; // Browsers can refuse this, most often for a file. The page then shows the text to copy by hand.
+  }
+}
+async function copyInstead() {
+  if (await copy()) return notify("Copied. Paste them in the chat.", "Copy again", copyInstead);
+  view = "copy";
+  sayNotSaved();
+  turn(showText);
+}
+function showText() {
+  const text = el("textarea", { readonly: true, "aria-label": "Your choices" });
+  text.value = JSON.stringify({ taste: 1, session: boot.session, n: boot.n, choices: mine });
+  $("#news").textContent = touch.matches ? "Your browser didn’t allow copying. Copy this text yourself, then paste it in the chat." : `Your browser didn’t allow copying. Press ${/Mac/.test(navigator.platform) ? "⌘C" : "Ctrl\u00a0C"}, then paste it in the chat.`;
+  $(".sent .btn").replaceWith(text);
+  text.focus();
+  text.select();
+}
+
+/* Moving between steps */
+const LAST = { result: "build", taste: "done", compare: "continue" };
+const isOver = () => LAST[boot.kind] === mine.moved;
+function firstScreen(ownDraft) {
+  if (LIVE && ownDraft) return "step";
+  if (!mine.moved) return boot.waiting ? "waiting" : "step";
+  if (!LIVE) return "copy";
+  return isOver() ? "done" : "waiting";
+}
+function begin(step) {
+  const ownDraft = take(step);
+  view = firstScreen(ownDraft);
+  if (view !== "step") {
+    if (step.heard) pickedUp = true;
+    else awaitPickup();
+  }
+  if (view === "waiting") hear(step.say, step.said, step.since);
+  if (ownDraft && LIVE) {
+    leaving = !!mine.moved;
+    send();
+  }
+}
+function move(moved, answer = {}) {
+  const same = mine.moved === moved && Object.entries(answer).every(([key, value]) => mine[key] === value);
+  if (same) return unsaved.has(boot.n) ? send() : forward();
+  mine.clicks++;
+  change();
+  Object.assign(mine, answer, { moved });
+  stored.set(draftKey(boot.n), mine);
+  if (LIVE && !over) {
+    leaving = true;
+    return send();
+  }
+  view = "copy";
+  turn();
+}
+function movedOn() {
+  leaving = false;
+  ahead = [];
+  if (isOver()) {
+    view = "done";
+    awaitPickup();
+    return turn();
+  }
+  view = "waiting";
+  revised = false;
+  // A later step may be out of date now, or still stand when nothing really changed. Only the server knows, so ask it.
+  latest = boot;
+  passed = 0;
+  awaitPickup();
+  hear("");
+  // The next step can already be there, and the result follows the last question at once, so don't flash a wait in between.
+  waitTimer = setTimeout(() => turn(), boot.kind === "whys" ? 700 : 100);
+  sync();
+}
+async function go(n) {
+  const step = await ask(() => fetch(`step?n=${n}`));
+  if (!step) {
+    if (!failures) notify("That step didn’t load. Ask your agent to carry on, then try again.");
+    return false;
+  }
+  take(step);
+  view = "step";
+  turn();
+  return true;
+}
+async function back() {
+  if (view !== "step") {
+    clearTimeout(waitTimer);
+    view = "step";
+    return turn();
+  }
+  if (boot.kind === "whys" && page > 0) {
+    page--;
+    return turn();
+  }
+  const from = boot.n;
+  if (unsaved.size) await send();
+  if (await go(boot.back)) ahead.push(from);
+}
+/* They went back and changed nothing, so the page returns to where they were. */
+async function forward() {
+  if (ahead.length) {
+    if (await go(ahead.at(-1))) ahead.pop();
+    return;
+  }
+  if (latest.n > boot.n) return present(latest);
+  view = LIVE && !over ? "waiting" : "copy";
+  turn();
+}
+function present(step) {
+  if (document.hidden && !step.waiting) {
+    queued = step;
+    document.title = tabTitle();
+    return;
+  }
+  queued = null;
+  unread = !document.hasFocus();
+  ahead = [];
+  begin(step);
+  turn();
+}
+
+/* News from the server */
+let events, lostAt = null;
+let saying, heardAt, quietTimer, waitTimer;
+const QUIET = 180_000;
+let work = [], since = null; // what the agent said it did for this answer, and when it got the answer
+/* An agent may not be listening when they move on. Until one has the answer nobody is working on it, so the page can't say that somebody is. */
+let pickedUp, movedAt = 0;
+const SOON = 4000;
+const isAlone = () => !pickedUp && Date.now() - movedAt >= SOON;
+function awaitPickup() {
+  pickedUp = false;
+  movedAt = Date.now();
+  setTimeout(tellPickup, SOON);
+}
+function tellPickup() {
+  if (view === "done") showOutcome();
+  else showNews();
+}
+function connect() {
+  events = new EventSource("events");
+  events.addEventListener("open", () => {
+    lostAt = null;
+    if (unsaved.size) send();
+    showNews();
+  });
+  events.addEventListener("error", () => {
+    lostAt ??= Date.now();
+    setTimeout(showNews, 5000);
+    if (events.readyState === EventSource.CLOSED && view !== "done") setTimeout(connect, 3000);
+  });
+  events.addEventListener("step", event => {
+    if (!JSON.parse(event.data).ended) over = false;
+    sync();
+  });
+  events.addEventListener("say", event => {
+    const { text, said, since } = JSON.parse(event.data);
+    hear(text, said, since);
+  });
+  events.addEventListener("heard", event => {
+    const { heard } = JSON.parse(event.data);
+    if (heard === pickedUp) return;
+    if (heard) heardAt = since = Date.now();
+    else movedAt = Date.now();
+    pickedUp = heard;
+    tellPickup();
+    if (heard && view === "done") events.close();
+  });
+  events.addEventListener("end", async () => {
+    if (isTyping()) over = true;
+    if (view === "done" || unsaved.size || over) return;
+    events.close();
+    // The answer that ended it may have come from the chat. Then they are done, and nothing was cut short.
+    await sync();
+    if (view === "done") return;
+    view = "ended";
+    turn();
+  });
+}
+let asked = 0, typedAt = 0, laterTimer;
+let over = false; // An answer in the chat ended this while they were typing here. Nobody is waiting for the page any more, so the rest goes through the chat.
+document.addEventListener("input", () => { typedAt = Date.now(); });
+/* Nothing takes a field away from someone who is typing in it. */
+const isTyping = () => view === "step" && document.hasFocus() && Date.now() - typedAt < 30_000 && !!document.activeElement?.matches("input,textarea") && !!document.activeElement.value;
+async function sync() {
+  clearTimeout(laterTimer);
+  const number = ++asked;
+  const step = await ask(() => fetch("step"));
+  if (!step || over || number !== asked) return; // With another number, a newer answer is on its way.
+  if (isTyping()) laterTimer = setTimeout(sync, 1000);
+  else arrive(step);
+}
+function arrive(step) {
+  if (view === "done" || view === "ended") return;
+  // They changed an earlier answer in the chat or in another tab, so what this page shows no longer counts.
+  if (step.n < boot.n) {
+    latest = step;
+    return present(step);
+  }
+  if (step.n === boot.n) {
+    if (!step.waiting) return;
+    if (queued) {
+      // A later step was ready while this tab was hidden, and the answer it was made from has changed since.
+      queued = null;
+      showNews();
+      document.title = tabTitle();
+    }
+    // They answered in the chat, or in another tab.
+    const isNewer = !unsaved.has(boot.n) && (step.choices.rev > mine.rev || step.choices.chats > (mine.chats || 0));
+    if (view === "step" && !unsaved.has(boot.n) && (isNewer || !mine.moved)) return present(step);
+    if (view === "waiting" && isNewer) take(step);
+    if (view === "waiting" && step.say) hear(step.say, step.said, step.since);
+    return;
+  }
+  if (revised) {
+    if (!leaving) passed = step.n;
+    return;
+  }
+  if (step.n <= passed) return;
+  latest = step;
+  if (view === "waiting") present(step);
+  else if (ahead.length || mine.moved && !leaving) notify("The next step is ready.", "Go there", () => present(latest));
+  else if (!leaving && step.n > boot.n) present(step);
+}
+function hear(text, said = [], from = null) {
+  saying = text;
+  work = said;
+  since = from;
+  heardAt = said.at(-1)?.at ?? Date.now();
+  clearTimeout(quietTimer);
+  quietTimer = setTimeout(showNews, Math.max(0, QUIET - (Date.now() - heardAt)));
+  showNews();
+}
+/* The waiting view changes in place while the agent works. After a silence it says what to do. */
+function showNews() {
+  if (queued || view !== "waiting" || document.body.dataset.screen !== "waiting") return;
+  const lost = lostAt && Date.now() - lostAt > 4900;
+  const alone = !lost && isAlone();
+  const quiet = lost || alone || Date.now() - heardAt > QUIET - 100;
+  title(alone ? "Say “done” in your chat." : quiet ? "Waiting for your agent." : "Working on your next step.");
+  $("#news").textContent = lost
+    ? "Your choices are saved, but this page can’t reach your agent. Ask your agent to carry on, and this page picks up by itself."
+    : alone
+      ? "Your choices are saved, but your agent isn’t listening right now. Once you tell it, this page carries on by itself."
+    : quiet
+      ? "Nothing new for a while. If your chat is quiet too, ask your agent to carry on."
+      : "This page moves on by itself. In a hurry? Say “just build it” in your chat.";
+  $(".sent").classList.toggle("live", !quiet);
+  showWork(quiet);
+  document.title = tabTitle();
+}
+let workShown;
+function showWork(quiet) {
+  const from = since ?? movedAt, now = work.length ? work : [{ text: saying || doing(), at: from }];
+  const all = [...(pickedUp ? [{ text: "Got your answer", at: from }] : []), ...now].slice(-5);
+  const key = JSON.stringify([all, quiet]);
+  if (key !== workShown || !$("#work").childElementCount) {
+    workShown = key;
+    $("#work").replaceChildren(...all.map((item, i) => {
+      const done = i < all.length - 1;
+      return el("li", {}, done || quiet ? svg(done ? "check" : "wait") : el("i", { class: "spin" }), el("span", {}, item.text), !done && el("time", { "aria-hidden": "true", "data-at": item.at }));
+    }));
+  }
+  showClock();
+}
+function showClock() {
+  const node = $("#work time");
+  if (!node) return;
+  const seconds = Math.max(0, Math.round((Date.now() - node.dataset.at) / 1000));
+  node.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+}
+setInterval(showClock, 1000);
+function doing() {
+  if (boot.kind === "prototypes") return { lock: "Locking the screen you chose", leave: "Choosing one for you", continue: "Planning the next screens" }[mine.moved] || "Going back to what was off";
+  if (mine.moved === "none") return mine.none?.startsWith("Right idea") ? "Looking for better pictures" : "Looking somewhere else";
+  if (mine.moved === "more") return boot.kind === "sets" ? "Looking for more" : "Looking for new pictures";
+  if (boot.kind === "gaps" && boot.step.gaps.some(isAgain)) return "Looking for new pictures";
+  if (mine.moved === "no") return "Looking again";
+  return { sets: "Working out what you mean", reading: "Checking that there’s enough to build from", gaps: "Checking that there’s enough to build from", whys: "Putting it all together" }[boot.kind] || "Working on it";
+}
+function tabTitle() {
+  if (queued || (unread && view === "step")) return "Ready for you";
+  if (view === "done" || view === "ended") return "Done. You can close this tab";
+  if (view === "waiting") return $(".sent.live") ? "Your agent is looking" : "Waiting for your agent";
+  if (view === "copy") return "Copy your choices";
+  return { taste: "Your taste", compare: "What’s different", prototypes: "Prototypes" }[boot.kind] || "References";
+}
+
+/* Pictures go in rows that all fill the width, cut where the rows come out closest in height. `most` is how much width against height one row holds, and under `low` a row is too short to fill. `room` is the height there is against the width, and a few pictures take more rows to fill it. */
+const cut = (items, k) => (k < 2 ? [[items]] : items.slice(0, 1 - k).flatMap((_, i) => cut(items.slice(i + 1), k - 1).map(rest => [items.slice(0, i + 1), ...rest])));
+function rows(items, make, { most = 4.6, low = 2.4, shape = ratio, room = 0 } = {}) {
+  if (!items.length) return [];
+  const sum = row => row.reduce((total, item) => total + shape(item), 0);
+  const uneven = split => Math.max(...split.map(sum)) - Math.min(...split.map(sum));
+  const best = k => cut(items, k).reduce((a, b) => (uneven(b) < uneven(a) ? b : a));
+  const height = split => split.reduce((total, row) => total + 1 / sum(row), 0);
+  // A banner is wider than a row can be, so it counts as one row.
+  let k = Math.max(1, Math.min(items.length, Math.round(items.reduce((total, item) => total + Math.min(shape(item), most), 0) / most)));
+  while (k < items.length && height(best(k + 1)) <= room) k++;
+  return best(k).map(row => el("div", { class: sum(row) < low ? "line few" : "line" }, row.map(item => make(item))));
+}
+/* The room beside the words, where a few pictures in one row would leave most of the window empty */
+function besideWords() {
+  if (!roomy.matches) return 0;
+  const full = innerWidth - 96;
+  return (innerHeight - 96) / (full - Math.min(400, Math.max(320, full * .32)) - 64);
+}
+/* On a phone a row is a strip. Its height is one where the edge of the view cuts a picture, so it's plain there are more. */
+function strips() {
+  if (!phone.matches) return;
+  for (const pics of $$(".pics")) {
+    const ratios = [...pics.querySelectorAll(".line>*")].map(node => +node.style.getPropertyValue("--r"));
+    const cutsOne = height => {
+      let x = 16;
+      for (const r of ratios) {
+        const width = Math.min(innerWidth * .84, height * r);
+        if (x + width > innerWidth - 8) return x < innerWidth - 24 && x + width > innerWidth + 16;
+        x += width + 8;
+      }
+      return true;
+    };
+    pics.style.setProperty("--strip", `${[220, 208, 232, 196, 244, 184].find(cutsOne) || 220}px`);
+  }
+}
+
+/* What their choices add up to */
+const face = set => set.pictures.find(id => mine.v[id] === 1) || set.pictures.find(id => mine.v[id] !== -1) || set.pictures[0];
+function chosenSets() {
+  const kept = boot.step.sets.filter(set => mine.kept.includes(set.id));
+  return kept.length ? kept : boot.step.sets.filter(set => set.pictures.some(id => mine.v[id] === 1));
+}
+const readings = () => (boot.step.readings.length > 1 && mine.choose ? boot.step.readings.filter(reading => reading.id === mine.choose) : boot.step.readings);
+const agreed = () => readings().flatMap(reading => reading.lines).filter(line => !mine.off.includes(line.id));
+const hasLiked = gap => gap.pictures.some(id => mine.v[id] === 1);
+const isLeft = gap => mine.leave.includes(gap.need);
+const isAgain = gap => mine.again.includes(gap.need);
+const hasSaid = gap => !!mine.own[gap.need]?.trim();
+const settled = gap => isLeft(gap) || isAgain(gap) || hasLiked(gap) || hasSaid(gap);
+const gapOf = need => boot.step.gaps.find(gap => gap.need === need.id);
+const decided = need => (gapOf(need) ? settled(gapOf(need)) && !isAgain(gapOf(need)) : need.state !== "open");
+/* One picture can settle more than one need. It's shown once, with each of its jobs. */
+const owners = () => [...new Set(boot.step.references.map(reference => reference.picture))];
+const toFix = () => boot.step.parts.filter(part => mine.fix[part.id]);
+function chosenPictures() {
+  const from = {
+    sets: () => [...chosenSets().map(face), ...liked()],
+    reading: () => [...agreed().map(line => line.picture), ...liked()],
+    gaps: liked,
+    prototypes: () => (mine.kept.length ? mine.kept : boot.step.prototypes.map(({ id }) => id)),
+    whys: () => boot.step.questions.filter(question => question.kind === "like").flatMap(question => question.pictures),
+    result: () => (boot.step.screen ? [boot.step.screen.id, ...owners()] : owners()),
+    compare: () => toFix().map(part => part.theirs),
+    taste: () => [],
+  };
+  return [...new Set(from[boot.kind]())].slice(0, 6);
+}
+
+/* The panel after a like or dislike, and the menus that ask what should be different */
+let popFrom = null, popBack = null;
+const layer = () => (big.open ? big : document.body);
+const show = node => node.scrollIntoView({ block: "nearest", inline: "nearest", behavior: calm.matches ? "auto" : "smooth" });
+/* The panel never covers the picture it asks about, since the reasons point at things in it. It tries beside, below, then above, and keeps off the bar and the words too. On a phone it's a sheet, and the picture moves instead. */
+function place(from) {
+  const card = from.closest(".card"), h = pop.offsetHeight, w = pop.offsetWidth, W = innerWidth, H = innerHeight;
+  const box = node => node?.getBoundingClientRect();
+  const within = (at, max) => Math.max(12, Math.min(max - 12, at));
+  document.documentElement.style.setProperty("--sheet", `${h}px`);
+  pop.style.left = pop.style.top = "";
+  if (phone.matches) return card && show(card);
+  const r = box(from), bar = !dockBar.hidden && getComputedStyle(dockBar).position === "fixed" && box(dockBar);
+  let x, y;
+  if (big.open) {
+    x = r.right > W / 2 ? box(big.querySelector("footer>div")).right - w : r.left;
+    y = box(big.querySelector("footer")).top - h;
+  } else if (!card) {
+    const inBar = bar && dockBar.contains(from);
+    x = inBar ? (W - w) / 2 : r.left;
+    y = inBar ? bar.top - h - 8 : r.bottom + 8 + h > (bar ? bar.top - 8 : H - 12) ? r.top - h - 8 : r.bottom + 8;
+  } else {
+    const c = box(card), low = within(Math.min(c.bottom, H) - h, H - h), end = within(c.right - w, W - w);
+    const covers = (o, x, y) => o && x < o.right + 8 && x + w + 8 > o.left && y < o.bottom + 8 && y + h + 8 > o.top;
+    const spots = [[c.right + 8, low], [end, c.bottom + 8], [c.left - w - 8, low], [end, c.top - h - 8]]
+      .map(([x, y]) => (covers(bar, x, y) ? [x, bar.top - h - 8] : [x, y]))
+      .filter(([x, y]) => x > 11 && x + w < W - 11 && y > 11 && y + h < H - 11);
+    const words = box(card.closest(".split")?.querySelector(".words"));
+    const free = [[c, bar, words], [c, bar], [c]].map(avoid => spots.find(([x, y]) => !avoid.some(o => covers(o, x, y)))).find(Boolean);
+    [x, y] = free || [c.right + 8, low];
+  }
+  pop.style.left = `${within(x, W - w)}px`;
+  pop.style.top = `${within(y, H - h)}px`;
+}
+/* In the large view the panel makes a web page narrower, and what they were looking at stays where it was. */
+function keepPlace(change) {
+  const page = big.querySelector(".page"), at = page && page.scrollTop / page.scrollHeight;
+  change();
+  if (page) page.scrollTop = at * page.scrollHeight;
+}
+function openPop(from, label, ...kids) {
+  closePop();
+  tip.hidePopover();
+  popFrom = from;
+  // Opened by a key, focus goes back to the picture. On the Like button, the next Enter would undo the like.
+  const around = from.closest(".card,dialog"), focused = document.activeElement;
+  popBack = around?.contains(focused) ? focused : from;
+  layer().append(pop);
+  pop.setAttribute("aria-label", label);
+  pop.replaceChildren(...kids.flat());
+  keepPlace(() => pop.showPopover());
+  from.closest(".card")?.classList.add("open");
+  place(from);
+}
+function closePop(focus) {
+  if (!pop.matches(":popover-open")) return;
+  keepPlace(() => pop.hidePopover());
+  $(".card.open")?.classList.remove("open");
+  if (focus && popBack?.isConnected) popBack.focus({ preventScroll: true });
+}
+const withSend = (input, act) => el("div", { class: "say" }, input, el("button", { "aria-label": "Done", onclick: act }, svg("next")));
+const halfSaid = new Map(); // They can close the menu to look at a picture first, and go on typing after that.
+function askWhat(from, ask, choices, answer) {
+  if (pop.matches(":popover-open") && popFrom === from) return closePop();
+  const key = `${boot.n} ${from.getAttribute("aria-label") ?? ask}`, typed = () => (halfSaid.get(key) || "").trim();
+  const own = () => typed() && answer(typed());
+  const input = field("Say it your way", halfSaid.get(key) || "", text => halfSaid.set(key, text), { maxlength: 1700, placeholder: "Or say it your way", onkeydown: onEnter(own) });
+  openPop(from, ask, el("h3", {}, ask), choices.map(text => el("button", { class: "row", onclick: () => answer([text, typed()].filter(Boolean).join("\n")) }, text)), withSend(input, own));
+  // The field is a little shorter than the others, because a pressed answer goes along with what is typed.
+  // As after a like: what they type goes in the field. On a phone that would open the keyboard over the choices.
+  (touch.matches && pop.querySelector(".row") || input).focus({ preventScroll: true });
+  input.setSelectionRange(input.value.length, input.value.length);
+}
+const WRONG = ["Too ordinary", "Wrong feeling", "Right idea, weak pictures", "Not sure, work it out"];
+const WORK_IT_OUT = WRONG.at(-1);
+const NO_SCREEN = ["How it looks", "What is on it", "Both", WORK_IT_OUT];
+const CLOSER = ["Just more like this one", "Not sure, you decide"];
+const MORE = ["More like what I kept", "Something very different", "Not sure, you decide"];
+
+pop.addEventListener("keydown", event => {
+  if (event.key === "Tab") {
+    // The panel is last in the page, so without this Tab would leave it open and jump to the top.
+    const stops = [...pop.querySelectorAll("button,input")].filter(node => node.checkVisibility({ visibilityProperty: true }));
+    if (document.activeElement === stops.at(event.shiftKey ? 0 : -1)) closePop(true);
+  }
+  if (event.key === "Escape") {
+    event.stopPropagation();
+    event.preventDefault();
+    closePop(true);
+  }
+  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    const stops = [...pop.querySelectorAll(".row,input")], at = stops.indexOf(document.activeElement);
+    event.preventDefault();
+    stops[(at + (event.key === "ArrowDown" ? 1 : -1) + stops.length) % stops.length].focus();
+  }
+});
+document.addEventListener("pointerdown", event => { if (!pop.contains(event.target) && !event.target.closest("[data-pop]")) closePop(); }, true);
+/* The panel stays with its picture, and closes once the picture has left the window. With half a reason in it it stays, or the rest of the words would press keys on the page. */
+addEventListener("scroll", () => {
+  if (!pop.matches(":popover-open") || !popFrom?.isConnected) return;
+  const { top, bottom } = (popFrom.closest(".card") || popFrom).getBoundingClientRect();
+  const isTyping = pop.contains(document.activeElement) && document.activeElement.value;
+  if ((bottom <= 0 || top >= innerHeight) && !isTyping) closePop();
+  else if (!phone.matches) place(popFrom);
+}, { passive: true });
+/* On a phone the panel is a sheet over the page, so a scroll by the person closes it, unless they are typing. */
+for (const name of ["wheel", "touchmove"]) addEventListener(name, event => { if (phone.matches && !pop.contains(event.target) && !pop.querySelector("input:focus")) closePop(); }, { passive: true });
+addEventListener("resize", () => {
+  strips();
+  if (pop.matches(":popover-open") && popFrom?.isConnected) place(popFrom);
+});
+
+/* The pictures get other rows when the words move beside them. */
+roomy.addEventListener("change", () => {
+  if (view !== "step" || big.open) return;
+  closePop();
+  current = null;
+  render();
+});
+
+let tipTimer;
+document.addEventListener("pointerover", event => {
+  const from = event.target.closest?.("[data-tip]");
+  clearTimeout(tipTimer);
+  if (!from || event.pointerType === "touch") return tip.hidePopover();
+  tipTimer = setTimeout(() => {
+    if (!from.isConnected || pop.matches(":popover-open")) return;
+    const [text, key] = from.dataset.tip.split("|");
+    layer().append(tip);
+    tip.replaceChildren(text, key ? el("kbd", {}, key) : "");
+    tip.showPopover();
+    /* above it, or beside it at the top of the window, so it never covers the title */
+    const r = from.getBoundingClientRect(), above = r.top - tip.offsetHeight - 8, w = tip.offsetWidth;
+    const beside = r.right + 8 + w < innerWidth ? r.right + 8 : r.left - 8 - w;
+    tip.style.left = `${above < 8 ? beside : Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2))}px`;
+    tip.style.top = `${above < 8 ? r.top + r.height / 2 - tip.offsetHeight / 2 : above}px`;
+  }, 450);
+});
+document.addEventListener("pointerdown", () => {
+  clearTimeout(tipTimer);
+  tip.hidePopover();
+});
+
+/* Like and dislike */
+const VOTES = [[1, "Like", "L"], [-1, "Dislike", "D"]];
+const orders = new Map();
+/* The order is random, so the first reason isn't the agent's favorite. It stays the same each time the panel opens. */
+function shuffled(id, kind) {
+  const key = `${id} ${kind}`;
+  if (!orders.has(key)) orders.set(key, picture(id)[kind].map(text => [Math.random(), text]).sort((a, b) => a[0] - b[0]).map(pair => pair[1]));
+  return orders.get(key);
+}
+/* Where they asked for the other reasons. The panel keeps them there the next time it opens. */
+const spread = new Set();
+const toggle = (list, item) => (list.includes(item) ? list.filter(x => x !== item) : [...list, item]);
+/* A press on the wrong button takes the reason away. This brings it back with the vote it was for. */
+const reasonFor = new Map();
+function vote(id, value, from) {
+  const again = mine.v[id] === value, asking = pop.matches(":popover-open") && popFrom === from;
+  // The first press on a vote with a reason shows the reason. Only the next one takes both back.
+  if (!again || asking || !(mine.note[id]?.trim() || mine.pick[id]?.length)) {
+    reasonFor.set(`${id} ${mine.v[id]}`, [mine.note[id], mine.pick[id]]);
+    mine.v[id] = again ? 0 : value;
+    [mine.note[id], mine.pick[id]] = reasonFor.get(`${id} ${mine.v[id]}`) || [];
+    // Liking a picture is choosing, so that question is theirs again.
+    if (boot.kind === "gaps" && mine.v[id] === 1) mine.leave = mine.leave.filter(need => !boot.step.gaps.some(gap => gap.need === need && gap.pictures.includes(id)));
+    click();
+    paint();
+    if (again) return closePop();
+  }
+  const kind = value === 1 ? "like" : "dislike", first = picture(id).first?.[kind], key = `${id} ${kind}`;
+  const row = text => el("button", {
+    class: "row", "aria-pressed": !!mine.pick[id]?.includes(text),
+    onclick: event => {
+      mine.pick[id] = toggle(mine.pick[id] || [], text);
+      event.currentTarget.setAttribute("aria-pressed", mine.pick[id].includes(text));
+      click();
+    },
+  }, tick(), el("span", {}, phrases(text)));
+  // Once the guesses are good, they see that one alone. Everything else is one press away, and their own words always are.
+  const short = first && !spread.has(key) && !mine.pick[id]?.some(text => text !== first);
+  const others = el("button", { class: "row", onclick: () => {
+    spread.add(key);
+    others.replaceWith(...shuffled(id, kind).filter(text => text !== first).map(row));
+    place(from);
+    pop.querySelectorAll(".row")[1]?.focus();
+  } }, svg("add"), el("span", { class: "grey" }, "Something else"));
+  const reasons = short ? [row(first), others] : first ? [row(first), ...shuffled(id, kind).filter(text => text !== first).map(row)] : shuffled(id, kind).map(row);
+  const input = field("Why? Optional", mine.note[id] || "", text => { mine.note[id] = text; change(); }, { placeholder: "Or say it your way", onkeydown: onEnter(() => closePop(true)) });
+  openPop(from, "Why? Optional", el("h3", {}, short ? "Is it this?" : value === 1 ? "What do you like?" : "What puts you off?", el("span", { class: "grey" }, " Optional")), reasons, withSend(input, () => closePop(true)));
+  if (touch.matches) return;
+  input.focus({ preventScroll: true });
+  input.setSelectionRange(input.value.length, input.value.length); // Browsers start at the front, and they are here to add to it.
+}
+
+/* One picture. `current` is the one the keys act on. */
+let current = null, large = null;
+const seeing = new IntersectionObserver(entries => {
+  for (const { isIntersecting, target } of entries) {
+    const set = isIntersecting && target.closest("[data-set]")?.dataset.set;
+    if (!set || mine.seen.includes(set)) continue;
+    mine.seen.push(set);
+    if (!mine.moved) save();
+  }
+}, { threshold: .6 });
+function card(id, { label = picture(id).shows, votes = true } = {}) {
+  const { src, w, h, tests } = picture(id);
+  const node = el("article", { class: "card", "data-id": id, "data-label": label, "data-tests": tests, "data-votes": votes, css: { "--r": ratio(id) } });
+  const enlarge = () => {
+    if (votes && touch.matches && !node.classList.contains("on")) {
+      $$(".card.on").forEach(other => other.classList.remove("on"));
+      node.classList.add("on");
+      current = node;
+      return show(node);
+    }
+    showLarge(node);
+  };
+  node.append(el("button", { class: "shot", "aria-label": `${sentence(label)} See it large`, onclick: enlarge }, el("img", { src, alt: "", width: w, height: h })));
+  if (votes) {
+    node.append(el("span", { class: "mark" }, svg("up")), el("div", { class: "hold" }, el("div", { class: "acts" }, VOTES.map(([value, name, key]) =>
+      el("button", { class: value < 0 && "down", "data-v": value, "data-pop": true, "aria-label": name, "data-tip": `${name}|${key}`, onclick: event => vote(id, value, event.currentTarget) }, svg("up"))))));
+    seeing.observe(node);
+  }
+  node.addEventListener("pointerenter", () => { current = node; });
+  node.addEventListener("focusin", () => { current = node; });
+  return node;
+}
+
+/* Large view */
+function webAddress(text) {
+  const url = URL.canParse(text) && new URL(text);
+  return url && /^https?:$/.test(url.protocol) ? url : null;
+}
+function credit({ credit, source }) {
+  const url = webAddress(source);
+  if (!url) return credit;
+  return el("a", { href: url.href, target: "_blank", rel: "noreferrer noopener" }, credit || url.hostname.replace(/^www\./, ""));
+}
+function fillLarge(node) {
+  large = node;
+  const id = node.dataset.id, { label } = node.dataset;
+  document.body.append(pop, tip);
+  const votes = VOTES.map(([value, name, key]) => el("button", {
+    class: "btn", "data-v": value, "data-pop": true, "data-tip": `${name}|${key}`, "aria-pressed": mine.v[id] === value,
+    onclick: event => vote(id, value, event.currentTarget),
+  }, el("span", { class: value < 0 && "down" }, svg("up")), name));
+  big.replaceChildren(
+    el("figure", { class: isPage(id) && "page", tabindex: isPage(id) && 0, onclick: hideLarge }, el("img", { src: picture(id).src, alt: label })),
+    el("footer", {}, el("p", {}, `${sentence(label)} `, el("span", { class: "grey" }, credit(picture(id)))), "votes" in node.dataset && el("div", {}, votes)),
+    el("button", { class: "icon", "aria-label": "Close", onclick: hideLarge }, svg("close")));
+  // With the focus on a page, the arrow keys scroll it.
+  (big.querySelector(".page") || big).focus();
+}
+function morph(from, to, swap) {
+  if (!document.startViewTransition || calm.matches) return swap();
+  from().style.viewTransitionName = "pic";
+  const transition = document.startViewTransition(() => {
+    from().style.viewTransitionName = "";
+    swap();
+    to()?.style.setProperty("view-transition-name", "pic");
+  });
+  settle(transition, () => $$("img").forEach(img => { img.style.viewTransitionName = ""; }));
+}
+/* A transition that is cut short still shows its last frame, so there is nothing to handle. */
+const settle = (transition, then = () => {}) => {
+  transition.ready.catch(() => {});
+  transition.finished.catch(() => {}).finally(then);
+};
+function showLarge(node) {
+  tip.hidePopover();
+  closePop();
+  morph(() => node.querySelector("img"), () => big.querySelector("img"), () => {
+    if (!node.isConnected) return; // The page moved on in between.
+    if (!big.open) big.showModal();
+    fillLarge(node);
+  });
+}
+let hiding = false;
+function hideLarge() {
+  if (hiding) return;
+  hiding = true;
+  closePop();
+  const node = large, img = big.querySelector("img");
+  node.scrollIntoView({ block: "nearest" });
+  morph(() => img, () => node.querySelector("img"), () => {
+    document.body.append(pop, tip);
+    big.close();
+    large = null;
+    hiding = false;
+    node.querySelector("button").focus({ preventScroll: true });
+  });
+}
+big.addEventListener("cancel", event => {
+  event.preventDefault();
+  hideLarge();
+});
+
+/* The steps */
+const topRow = (name, ...controls) => el("div", { class: "top" }, el("h2", {}, name), controls);
+const keep = (label, words, act) => el("button", { class: "btn keep", "aria-label": label, "data-words": words.join("|"), onclick: act }, el("span", { class: "swap" }, svg("add"), svg("check")), el("b", {}, words[0]));
+const lineRow = line => {
+  const off = () => mine.off.includes(line.id);
+  const button = el("button", {
+    class: "btn", "aria-label": `Not this: ${line.text}`, "aria-pressed": off(),
+    onclick: () => {
+      mine.off = toggle(mine.off, line.id);
+      click();
+      update();
+      paint();
+    },
+  });
+  const node = el("div", { class: "trait" }, el("img", { src: picture(line.picture).src, alt: "" }), el("p", {}, phrases(line.text)), button);
+  const update = () => {
+    node.classList.toggle("no", off());
+    button.setAttribute("aria-pressed", off());
+    button.textContent = off() ? "Put back" : "Not this";
+  };
+  const point = on => {
+    const cards = [...node.closest(".split").querySelectorAll(".card")], known = cards.some(card => card.dataset.tests === line.id);
+    cards.forEach(card => card.classList.toggle("aside", on && known && card.dataset.tests !== line.id));
+  };
+  node.addEventListener("pointerenter", event => { if (event.pointerType === "mouse") point(true); });
+  node.addEventListener("pointerleave", () => point(false));
+  update();
+  return node;
+};
+/* What they can do with an open question. All three ways are there from the start, side by side, each with room for their own words. */
+const WAYS = {
+  mine: ["I’ll choose", "Like a picture, or say it yourself", "None of these? Say what you want instead"],
+  again: ["Find new pictures", "It avoids what you don’t like here", "Or say it your way"],
+  leave: ["Let my agent choose", "It goes by what you’ve kept so far", "Anything it should keep in mind? Optional"],
+};
+const wayOf = gap => (isAgain(gap) ? "again" : isLeft(gap) ? "leave" : "mine");
+function ways(gap) {
+  const go = way => {
+    if (wayOf(gap) === way) return;
+    for (const name of ["again", "leave"]) mine[name] = [...mine[name].filter(need => need !== gap.need), ...(name === way ? [gap.need] : [])];
+    click();
+    paint();
+  };
+  const wrong = text => el("button", { class: "opt", "aria-pressed": !!mine.wrong[gap.need]?.includes(text), onclick: event => {
+    mine.wrong[gap.need] = toggle(mine.wrong[gap.need] || [], text);
+    event.currentTarget.setAttribute("aria-pressed", mine.wrong[gap.need].includes(text));
+    click();
+  } }, tick(), el("span", {}, phrases(text)));
+  return [el("div", { class: "ways", role: "group", "aria-label": `What to do about: ${gap.name}` }, Object.entries(WAYS).map(([way, [name, hint]]) =>
+    el("button", { class: "way", "data-way": way, onclick: () => go(way) }, tick(), el("b", {}, name), el("span", {}, hint)))),
+  el("div", { class: "tell" },
+    el("div", { class: "wrongs", role: "group", "aria-label": "What’s wrong with these?" }, el("p", {}, "What’s wrong with these? ", el("span", { class: "grey" }, "Skip it, and your agent works it out.")), gap.shares.map(wrong)),
+    field(`In your own words: ${gap.name}`, mine.own[gap.need] || "", text => { mine.own[gap.need] = text; change(); paint(); }, { onkeydown: onEnter(() => dockBar.querySelector(".solid")?.focus()) }))];
+}
+const avoided = text => text && el("p", { class: "avoided" }, "Left out this time: ", el("span", {}, sentence(text)));
+const missed = more => field("Something I missed", mine.add, text => { mine.add = text; change(); dock(); }, { placeholder: "Did I miss something? Say it your way", ...more });
+
+const STEPS = {
+  sets() {
+    const dark = boot.after === "weak" ? "The same ideas, with new pictures."
+      : boot.after === "away" ? "Starting again, from somewhere else."
+      : boot.after === "more" ? "More sets, beside what you kept."
+      : boot.first ? sentence(boot.title) : "New sets, from your choices so far.";
+    title(dark, "Keep the sets that feel right.");
+    const own = field("Know what you want? Say it, or paste a link", mine.brought, text => { mine.brought = text; change(); dock(); },
+      { class: "own", placeholder: "Know what you want? Say it, or paste a link", onkeydown: onEnter(() => dockBar.querySelector(".solid")?.focus()) });
+    return [avoided(boot.step.avoided), ...boot.step.sets.map(set => el("section", { class: "set", "data-set": set.id },
+      topRow([`${set.name} `, el("span", {}, set.about), set.fresh && el("span", { class: "fresh" }, el("b", {}, "New to you."), ` ${set.fresh}`)],
+        field(`What do you like about ${set.name}? Optional`, mine.setNote[set.id] || "", text => { mine.setNote[set.id] = text; change(); }, { class: "why", placeholder: "What do you like about it? Optional" }),
+        keep(`Keep ${set.name}`, ["Keep", "Kept", "Keep this set"], () => { mine.kept = toggle(mine.kept, set.id); click(); paint(); })),
+      el("div", { class: "pics" }, rows(set.pictures, card)))), own];
+  },
+  reading() {
+    const { readings } = boot.step, grey = "New pictures, chosen from your answers.";
+    if (readings.length === 1) {
+      title("Is this what you mean?", grey);
+      return [el("div", { class: "split" }, el("div", { class: "pics" }, rows(readings[0].pictures, card, { most: 3.4, low: 1.7, room: besideWords() })),
+        el("div", { class: "words" }, el("h2", {}, "What I think you want"), readings[0].lines.map(lineRow), missed()))];
+    }
+    title("Which of these do you mean?", grey);
+    return [...readings.map(reading => el("section", { class: "set", "data-reading": reading.id },
+      topRow(reading.name, keep(`This one: ${reading.name}`, ["This one", "Chosen", "Choose this one"], () => { mine.choose = mine.choose === reading.id ? null : reading.id; click(); paint(); })),
+      el("div", { class: "split" }, el("div", { class: "pics" }, rows(reading.pictures, card, { most: 3.4, low: 1.7 })), el("div", { class: "words" }, reading.lines.map(lineRow))))), missed({ class: "own" })];
+  },
+  gaps() {
+    title(boot.needs.filter(decided).length * 2 > boot.needs.length ? "Almost enough to build." : "Not enough to build yet.", boot.step.gaps.length === 1 ? "Only this is still open." : "Only these are still open.");
+    return [el("ul", { class: "needs", "aria-label": "What a first prototype has to decide" }, boot.needs.map(need => el("li", { "data-need": need.id }, tick(), gapOf(need)?.name ?? need.name))),
+      ...boot.step.gaps.map(gap => el("section", { class: "set gaps", "data-gap": gap.need },
+        el("div", { class: "open" }, el("h2", {}, gap.name), el("p", {}, sentence(gap.ask || boot.needs.find(need => need.id === gap.need)?.ask || gap.name)), avoided(gap.avoided)), ways(gap), el("div", { class: "pics" }, rows(gap.pictures, card, { low: 3 }))))];
+  },
+  prototypes() {
+    const { prototypes, size, first } = boot.step;
+    title(first ? "Which one feels right?" : "Closer now. Which one feels right?", "The words are the same. Only the design changes.");
+    const go = at => { shown = at; closePop(); show(); };
+    const show = () => { render(); scrollTo(0, 0); };
+    const name = item => `${item.number}. ${item.name}`;
+    const tabs = el("div", { class: "tabs", role: "group", "aria-label": "Prototypes" }, prototypes.map((item, i) =>
+      el("button", { class: "tab", "data-tab": item.id, "aria-label": name(item), "aria-current": shown === i, onclick: () => go(i) }, String(item.number))),
+    el("button", { class: "tab", "aria-current": shown === -1, onclick: () => go(-1) }, "See all"));
+    const keeper = item => keep(`Keep ${name(item)}`, ["Keep", "Kept", "Keep this one"], () => { mine.kept = toggle(mine.kept, item.id); click(); paint(); });
+    const own = field("Want something else? Say it your way", mine.add, text => { mine.add = text; change(); dock(); }, { class: "own apart", placeholder: "Want something else? Say it your way" });
+    if (shown < 0) return [tabs, el("div", { class: "all", css: { "--col": size === "phone" ? "15rem" : "26rem" } }, prototypes.map((item, i) => el("section", { class: "set", "data-set": item.id },
+      topRow(name(item), keeper(item)), el("button", { class: "shot", css: { "--r": ratio(item.id) }, "aria-label": `Open ${name(item)}`, onclick: () => go(i) }, el("img", { src: picture(item.id).src, alt: "" }))))), own];
+    const item = prototypes[shown];
+    if (!mine.seen.includes(item.id)) {
+      mine.seen.push(item.id);
+      if (!mine.moved) save();
+    }
+    return [tabs, el("section", { class: size === "phone" ? "set proto tall" : "set proto", "data-set": item.id },
+      topRow([`${item.name} `, el("span", {}, `You see first: ${item.first}`)], el("a", { class: "open-it", href: item.src, target: "_blank", rel: "noreferrer noopener" }, "Open in a new tab"), keeper(item)),
+      stage(item, size),
+      el("div", { class: "bits" }, el("p", {}, "Like or dislike its parts. The next ones use what you like."), el("ul", {}, item.parts.map(bit)),
+        field(`Anything to say about ${name(item)}? Optional`, mine.setNote[item.id] || "", text => { mine.setNote[item.id] = text; change(); dock(); }, { placeholder: "Anything to say about this one? Optional" }))), own];
+  },
+  whys() {
+    const { questions } = boot.step, question = questions[page];
+    const answer = mine.why[question.id] ??= { pick: [], text: "" };
+    const several = questions.length > 1;
+    title(several ? "A few quick questions." : "One quick question.", several ? "Skip any you like." : "Skip it if you like.");
+    const put = text => {
+      answer.pick = toggle(answer.pick.filter(other => (text === UNSURE) === (other === UNSURE)), text);
+      $$(".opt").forEach(option => option.setAttribute("aria-pressed", answer.pick.includes(option.dataset.text)));
+      click();
+      dock();
+    };
+    const shown = question.pictures, wide = shown.reduce((sum, id) => sum + ratio(id), 0), tall = 1 / shown.reduce((sum, id) => sum + 1 / ratio(id), 0);
+    const stack = shown.length > 1 && tall > .8;
+    return [el("div", { class: "split ask" },
+      el("figure", { class: stack && "stack", css: { "--r": stack ? tall : wide } }, shown.map(id => el("img", { src: picture(id).src, alt: picture(id).shows, css: { "--r": ratio(id) } }))),
+      el("div", { class: "words" }, several && el("small", {}, `${page + 1} of ${questions.length}`), el("h2", {}, question.ask),
+        el("div", { class: "opts" }, [...question.reasons, UNSURE].map(text => el("button", { class: "opt", "data-text": text, "aria-pressed": answer.pick.includes(text), onclick: () => put(text) }, tick(), el("span", {}, phrases(text))))),
+        field("Say it your way", answer.text, text => { answer.text = text; change(); dock(); }, { placeholder: "Or say it your way", onkeydown: onEnter(nextQuestion) })))];
+  },
+  result() {
+    const { references, include, avoid, left, decided, of, tip } = boot.step;
+    title(boot.step.screen ? "This is the one." : decided * 2 < of ? "You can start, but it’s thin." : "Ready to build.", "This is what your agent gets.");
+    const list = (heading, items, mark) => items.length > 0 && el("section", {}, el("h2", {}, heading),
+      el("ul", { class: "got" }, items.map(item => el("li", { "data-done": !mark && "true" }, tick(mark), el("div", {}, phrases(item.text), el("span", {}, item.from))))));
+    // Another picture for one job. What's wrong with this one is in the reasons it came with.
+    const another = ({ picture: id, for: name }) => el("button", { class: "another", "data-pop": true, "aria-label": `Find another picture for: ${name}`,
+      onclick: event => askWhat(event.currentTarget, "What puts you off this one?", [...picture(id).dislike, WORK_IT_OUT], why => move("more", { none: `New pictures for: ${name}\n${why}` })) }, "Find another");
+    const jobs = id => references.filter(reference => reference.picture === id).map(reference => el("figcaption", {}, reference.for, el("span", {}, phrases(reference.take)), !boot.step.screen && another(reference)));
+    const screen = boot.step.screen;
+    return [screen && el("figure", { class: "ref chosen", css: { "--r": ratio(screen.id) } }, el("img", { src: picture(screen.id).src, alt: "" }), el("figcaption", {}, screen.name, el("span", {}, screen.by === "them" ? "The screen you chose. Everything after it follows it." : "The screen your agent chose for you. Everything after it follows it."))),
+      references.length > 0 && el("div", { class: "pics gaps" }, rows(owners(), id => el("figure", { class: "ref", css: { "--r": ratio(id) } }, el("img", { src: picture(id).src, alt: "" }), jobs(id)), { most: 5.5, low: 3 })),
+      tip && noticing(tip),
+      el("div", { class: "notes" }, list("Include", include), list("Avoid", avoid, "not"), left.length > 0 && el("section", {}, el("h2", {}, "Left to your agent"),
+        el("ul", { class: "needs" }, left.map(item => el("li", {}, item.text))), el("p", { class: "grey" }, "No reference yet, so your agent will choose"))),
+      el("aside", {}, "These reasons apply to this project. The ones that hold in your next project become part of your taste.")];
+  },
+  compare() {
+    title("Here’s what’s different.", "Untick anything you like as it is.");
+    const side = (id, label) => el("figure", { class: "ref", css: { "--r": ratio(id) } }, card(id, { label, votes: false }), el("figcaption", {}, label));
+    return [...boot.step.parts.map(part => el("section", { class: "set part" }, topRow([`${part.name} `, el("span", {}, part.gap)]),
+      el("div", { class: "pics" }, rows([part.theirs, part.ours], id => side(id, id === part.theirs ? "The reference" : "Your screen"), { most: 99 })),
+      el("button", { class: "opt", "aria-pressed": mine.fix[part.id], onclick: event => {
+        mine.fix[part.id] = !mine.fix[part.id];
+        event.currentTarget.setAttribute("aria-pressed", mine.fix[part.id]);
+        click();
+        dock();
+      } }, tick(), el("div", {}, el("b", {}, "Fix this"), part.fix)))),
+      field("Anything else about how it looks?", mine.said, text => { mine.said = text; change(); }, { class: "own", placeholder: "Anything else about how it looks?" })];
+  },
+  taste() {
+    const { rules, looks } = boot.step;
+    const own = field("Something missing? Say it your way", mine.said, text => { mine.said = text; change(); }, { class: "own apart", placeholder: "Something missing? Say it your way" });
+    if (!rules.length && looks) {
+      title("Your taste, so far.", "No rules yet.");
+      return [lookingFor(looks), own];
+    }
+    if (!rules.length) {
+      title("Nothing here yet.", "Your taste builds up as you choose.");
+      return [el("p", { class: "empty" }, "When you keep a picture, or tell your agent what you like or can’t stand, it’s saved on this computer. What holds up becomes a rule, and it appears here with the words and pictures it came from."), own];
+    }
+    title("Your taste, so far.", "Say so if something is wrong.");
+    const guesses = rules.filter(rule => rule.status === "guess"), proven = rules.filter(rule => rule.status !== "guess");
+    const likes = proven.filter(rule => rule.polarity !== "avoid"), avoids = proven.filter(rule => rule.polarity === "avoid");
+    return [looks && lookingFor(looks), likes.length > 0 && el("section", { class: "rules", "aria-label": "What you like" }, looks && el("h2", {}, "What you like"), likes.map(ruleRow)),
+      avoids.length > 0 && el("section", { class: "rules" }, el("h2", {}, "What you avoid"), avoids.map(ruleRow)),
+      guesses.length > 0 && el("section", { class: "rules" }, el("h2", {}, "Still testing ", el("span", {}, "Guesses. Your agents don’t build from these.")), guesses.map(ruleRow)), own];
+  },
+};
+/* The real page, running, at the size it was made for and scaled to fit. Without a server it's the picture, and the link opens the page. */
+const FULL = { computer: [1440, 900], phone: [390, 844] };
+function stage(item, size) {
+  const [w, h] = FULL[size];
+  const node = el("div", { class: "stage", css: { "--r": w / h, "--w": `${w}px`, "--h": `${h}px` } },
+    el("img", { src: picture(item.id).src, alt: LIVE ? "" : item.name }));
+  if (!LIVE) return node;
+  // The picture stands in until the page has loaded, so nobody looks at an empty frame.
+  const frame = el("iframe", { src: item.src, title: `${item.number}. ${item.name}`, sandbox: "allow-scripts allow-forms", referrerpolicy: "no-referrer", onload: () => frame.classList.add("on") });
+  node.append(frame);
+  new ResizeObserver(() => { frame.style.transform = `scale(${node.clientWidth / w})`; }).observe(node);
+  return node;
+}
+/* One part of a prototype. The field comes with the vote, because "why" only means something after it. */
+function bit(part) {
+  const why = field(`Why? ${part.name}. Optional`, mine.note[part.id] || "", text => { mine.note[part.id] = text; change(); }, { placeholder: "Why? Optional" });
+  const buttons = VOTES.map(([value, name]) => el("button", { class: value < 0 ? "icon down" : "icon", "aria-label": `${name}: ${part.name}`, "data-tip": name, onclick: () => {
+    mine.v[part.id] = mine.v[part.id] === value ? 0 : value;
+    click();
+    update();
+    dock();
+  } }, svg("up")));
+  const node = el("li", { class: "bit" }, el("div", {}, el("b", {}, part.name), el("span", {}, part.does)), el("div", { class: "pair" }, buttons), why);
+  const update = () => {
+    const value = mine.v[part.id] || 0;
+    buttons.forEach((button, i) => button.setAttribute("aria-pressed", VOTES[i][0] === value));
+    why.hidden = !value;
+    why.placeholder = value < 0 ? "What puts you off? Optional" : "What do you like? Optional";
+  };
+  update();
+  return node;
+}
+const UNSURE = "Not sure";
+/* One thing they never mentioned. They see it happen in two pictures, so nobody has to take the agent's word for it. */
+function noticing(tip) {
+  const side = (id, label) => el("figure", { class: "ref", css: { "--r": ratio(id) } }, card(id, { label, votes: false }), el("figcaption", {}, label));
+  const answer = (value, label) => el("button", { class: "btn", "data-tip-answer": value, "aria-pressed": mine.tip === value, onclick: event => {
+    mine.tip = mine.tip === value ? null : value;
+    for (const button of event.currentTarget.parentNode.children) button.setAttribute("aria-pressed", mine.tip === button.dataset.tipAnswer);
+    click();
+  } }, label);
+  return el("section", { class: "tip", "aria-label": `Worth noticing: ${tip.name}` }, el("h2", {}, "Worth noticing"),
+    el("div", { class: "pair" }, side(tip.without, "Without it"), side(tip.with, "With it")),
+    el("div", { class: "words" }, el("p", {}, el("b", {}, tip.name)), el("p", {}, tip.why),
+      tip.term && el("p", { class: "grey" }, `To read more, look up “${tip.term}”.`),
+      el("div", { class: "answers", role: "group", "aria-label": tip.name }, answer("yes", "Include it"), answer("no", "Not this time"))));
+}
+/* What they give as a reason most, and how well their agent guesses it. */
+function lookingFor({ answers, sure, list, guesses }) {
+  const { of, right, luck, trusted } = guesses;
+  return el("section", { class: "rules looks" }, el("h2", {}, sure ? "What you look for " : "What you mention most ",
+    el("span", {}, sure ? `From ${count(answers, "reason", "reasons")} you gave.` : "Too early to be sure.")),
+    el("ul", {}, list.map(({ text, gave, said }) => el("li", {}, el("b", {}, text), el("span", {}, `${gave} of ${answers}`), said.length > 0 && el("p", {}, said.map(words => `“${words}”`).join(" "))))),
+    of > 0 && el("p", { class: "grey" }, `Your agent guessed your reason right ${right} of the last ${of} times. By luck it would be about ${Math.round(luck)}. ${trusted.length ? `When it thinks the reason is “${trusted[0]}”, it now shows you that first.` : "Once it gets one kind of reason right most of the time, it asks you less about it."}`));
+}
+/* The rule may come from another project, so the button names the one it would be tied to. */
+const here = () => `Only in ${boot.session.split("/")[0].replace(/-[0-9a-f]{4}$/, "")}`;
+const answersFor = rule => (rule.status === "guess" ? [["true", "True"], ["wrong", "Wrong"]] : [["true", "Still true"], !rule.where.startsWith("Only ") && ["here", here()], ["wrong", "Wrong"]].filter(Boolean));
+const day = text => (/^\d{4}-\d\d-\d\d$/.test(text) ? new Intl.DateTimeFormat("en", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(text)) : text);
+function ruleRow(rule) {
+  const shots = rule.because.filter(reason => reason.picture);
+  const said = rule.because.filter(reason => reason.quote).map(({ quote, when }) => el("li", {}, `“${quote}” `, el("span", {}, day(when))));
+  if (rule.status === "doubt") said.unshift(el("li", { class: "grey" }, "Something newer disagrees with this."));
+  const node = el("article", { class: "rule" },
+    el("div", {}, el("h3", {}, `${rule.text} `, el("span", {}, rule.status === "guess" && rule.polarity === "avoid" ? `${rule.where}, to avoid` : rule.where)),
+      said.length > 0 && el("ul", { class: "because", "aria-label": "Based on" }, said),
+      shots.length > 0 && el("div", { class: "thumbs" }, shots.map(shot => el("img", { src: shot.picture, alt: "A picture you chose", loading: "lazy" })))),
+    el("div", { class: "answers", role: "group", "aria-label": rule.text }, answersFor(rule).map(([value, label]) => el("button", {
+      class: "btn", "data-answer": value,
+      onclick: () => {
+        if (mine.answers[rule.id] === value) delete mine.answers[rule.id];
+        else mine.answers[rule.id] = value;
+        click();
+        update();
+      },
+    }, label))));
+  const update = () => {
+    node.dataset.answer = mine.answers[rule.id] || "";
+    node.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", button.dataset.answer === mine.answers[rule.id]));
+  };
+  update();
+  return node;
+}
+
+/* The screens with nothing to choose: one kept set, made of what they chose, and what happens now */
+const KEYS = /Mac/.test(navigator.platform) ? "⌘W" : "Ctrl\u00a0W";
+/* A browser only lets a page close a tab that never went anywhere else, so say how when it refuses. */
+function shut(event) {
+  const button = event.currentTarget;
+  close();
+  setTimeout(() => button.replaceWith(el("p", { role: "status" }, touch.matches ? "Your browser keeps this one open. Close it from your tabs." : `Your browser keeps this one open. Press ${KEYS} to close it.`)), 300);
+}
+const closeButton = () => el("button", { class: "btn solid", onclick: shut }, "Close tab", el("kbd", { "aria-hidden": true }, KEYS));
+function tray(whenEmpty) {
+  const ids = chosenPictures();
+  if (!ids.length && !whenEmpty) return null;
+  const place = i => i / (ids.length || whenEmpty.length);
+  // A banner would take a row of its own and push the words off the screen, so it shows only its middle here.
+  const shape = id => Math.min(ratio(id), 2.5);
+  const lines = ids.length
+    ? rows(ids, id => el("img", { src: picture(id).src, alt: "", css: { "--r": shape(id), "--turn": place(ids.indexOf(id)) } }), { most: 5, shape })
+    : el("div", { class: "line" }, whenEmpty.map((r, i) => el("div", { class: "blank", css: { "--r": r, "--turn": place(i) } })));
+  return el("div", { class: "set kept" }, el("div", { class: "pics" }, lines));
+}
+const news = text => el("p", { id: "news", "aria-live": "polite" }, text);
+function outcome() {
+  if (boot.kind === "result") {
+    const { include, avoid } = boot.step, pictures = owners().length, reasons = include.length + avoid.length;
+    const has = [pictures && count(pictures, "reference", "references"), reasons && count(reasons, "reason", "reasons")].filter(Boolean).join(" and ");
+    return `${has ? `Your agent has ${has}. ` : ""}${boot.step.screen ? "It’s building the real thing from your screen now" : "It’s starting the first prototype now"}, and will show you in your chat.`;
+  }
+  if (boot.kind === "compare") {
+    const n = toFix().length;
+    if (n) return `Your agent is making ${count(n, "change", "changes")} now, and will show you in your chat.`;
+    return mine.said.trim() ? "Your agent has what you said, and will answer in your chat." : "Your agent leaves everything as it is.";
+  }
+  if (mine.said.trim()) return "Your agent has what you said, and adds it to your taste.";
+  return Object.keys(mine.answers).length ? "Your agents follow your answers from now on." : "Nothing changed.";
+}
+function showOutcome() {
+  const alone = LIVE && isAlone();
+  title("You’re done.", alone ? "Say so in your chat, then close this tab." : "You can close this tab.");
+  $("#outcome").textContent = alone ? "Your choices are saved, but your agent isn’t listening right now. It carries on when you say “done”." : outcome();
+}
+const SCREENS = {
+  step: () => STEPS[boot.kind](),
+  waiting: () => [el("div", { class: "sent live" }, tray([.8, 1.5, 1]), el("ul", { id: "work", "aria-live": "polite" }), news(""))],
+  copy() {
+    title("Copy your choices.", "Then paste them in the chat.");
+    const copyNow = async event => {
+      const button = event.currentTarget;
+      if (!(await copy())) return showText();
+      button.textContent = "Copied";
+      $("#news").textContent = isOver() ? "Paste them in the chat. After that, you can close this tab." : "Paste them in the chat. When your agent says it’s ready, reload this page.";
+    };
+    return [el("div", { class: "sent" }, tray(), news("Your agent carries on from there."), el("button", { class: "btn solid", onclick: copyNow }, "Copy my choices"))];
+  },
+  done() {
+    return [el("div", { class: "sent" }, tray(), el("p", { id: "outcome", "aria-live": "polite" }), closeButton())];
+  },
+  ended() {
+    title("This one has ended.", "You can close this tab.");
+    return [el("div", { class: "sent" }, tray(), el("p", {}, "Your agent closed it. Everything you chose is saved."), closeButton())];
+  },
+};
+
+/* The bar at the bottom */
+const solid = (label, act) => el("button", { class: "btn solid", onclick: act }, label, svg("next"));
+const plain = (label, act, opens) => el("button", { class: "btn", "data-pop": opens, onclick: act }, label);
+function nextQuestion() {
+  if (page + 1 === boot.step.questions.length) return move("continue");
+  page++;
+  turn();
+}
+const DOCKS = {
+  sets() {
+    const chosen = chosenSets(), kept = mine.kept.length;
+    const go = solid("Continue", () => move("continue"));
+    if (!chosen.length && !mine.brought.trim()) return [el("p", { class: "long" }, boot.before ? `${count(boot.before, "set", "sets")} kept before` : "Nothing kept yet"),
+      plain("Find new ones", event => askWhat(event.currentTarget, "What’s wrong with these?", WRONG, none => move("none", { none })), true), boot.before > 0 && go];
+    const words = kept ? `${kept} ${kept > 1 ? "sets" : "set"} kept` : chosen.length ? `${liked().length} liked` : "1 added by you";
+    return [chosen.length > 0 && el("div", { class: "tray" }, chosen.slice(phone.matches ? -3 : 0).map(set => el("img", { src: picture(face(set)).src, alt: set.name }))), el("p", {}, words),
+      chosen.length > 0 && plain("Find more", event => askWhat(event.currentTarget, "What should the new ones be?", MORE, none => move("more", { none })), true), go];
+  },
+  reading() {
+    const one = boot.step.readings.length === 1, choose = one ? boot.step.readings[0].id : mine.choose;
+    return [plain("Not quite", event => askWhat(event.currentTarget, "What’s off?", WRONG, none => move("no", { none })), true),
+      choose && (agreed().length ? solid(one ? "Yes, this is it" : "Yes, this one", () => move("yes", { choose })) : mine.add.trim() && solid("Go by my words", () => move("yes", { choose })))];
+  },
+  gaps() {
+    const { gaps } = boot.step, open = gaps.filter(gap => !settled(gap));
+    // It takes them there, because the question can be a few screens up.
+    if (open.length) return [plain(open.length === 1 ? `Still open: ${open[0].name}` : `${open.length} questions still open`, () => $(`[data-gap="${open[0].need}"]`).scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" }))];
+    return [el("p", {}, `${boot.needs.filter(decided).length} of ${boot.needs.length} decided`), solid(gaps.every(isAgain) ? "Find new pictures" : "Continue", () => move(gaps.every(isLeft) ? "leave" : "continue"))];
+  },
+  prototypes() {
+    // Likes carried over from the last round were already built from, so they don't offer to do it again.
+    const kept = mine.kept.length, parts = liked().filter(id => boot.votes?.[id]?.v !== 1).length, words = mine.add.trim();
+    const closer = plain(kept > 1 ? "Mix these" : "Try closer ones", event => (kept > 1 ? move("continue") : askWhat(event.currentTarget, "What should change?", CLOSER, none => move("continue", { none }))), kept === 1);
+    if (kept === 1) return [el("p", { class: "long" }, "1 kept"), closer, solid("This is the one", () => move("lock"))];
+    if (kept) return [el("p", {}, `${kept} kept`), solid("Mix these", () => move("continue"))];
+    const none = plain("None of these", event => askWhat(event.currentTarget, "What’s off?", NO_SCREEN, none => move("none", { none })), true);
+    if (parts || words) return [el("p", { class: "long" }, parts ? count(parts, "part liked", "parts liked") : "In your own words"), none, solid(parts ? "Build from these parts" : "Go by my words", () => move("continue"))];
+    return [el("p", { class: "long" }, "Nothing kept yet"), none, plain("Let my agent choose", () => move("leave"))];
+  },
+  whys() {
+    const { questions } = boot.step, answer = mine.why[questions[page].id];
+    return [questions.length > 1 && plain("Skip all", () => move("continue")), answer.pick.length || answer.text.trim() ? solid("Next", nextQuestion) : plain("Skip", nextQuestion)];
+  },
+  result: () => [plain("Something’s missing", event => askWhat(event.currentTarget, "What’s missing?", boot.step.left.map(item => item.text).filter(text => !text.startsWith("Clash:")), none => move("more", { none })), true),
+    solid("Start building", () => move("build"))],
+  compare() {
+    const n = toFix().length;
+    return [solid(n === 0 ? "Done" : n === 1 ? "Fix this one" : `Fix these ${n}`, () => move("continue"))];
+  },
+  taste: () => [solid("Done", () => move("done"))],
+};
+let shownTray = [];
+function dock() {
+  const parts = view === "step" ? DOCKS[boot.kind]().filter(Boolean) : [];
+  dockBar.hidden = !parts.length;
+  dockBar.replaceChildren(...parts);
+  const images = [...dockBar.querySelectorAll(".tray img")];
+  // Only a picture that is new to the bar moves in.
+  for (const img of images) if (shownTray.includes(img.src)) img.style.animation = "none";
+  shownTray = images.map(img => img.src);
+}
+
+/* Brings the marks on the page in line with the choices */
+function paint() {
+  for (const node of $$(".card[data-votes]")) {
+    const value = mine.v[node.dataset.id] || 0;
+    node.dataset.v = value;
+    node.querySelector(".mark").classList.toggle("down", value < 0);
+    node.querySelectorAll(".acts button").forEach(button => button.setAttribute("aria-pressed", +button.dataset.v === value));
+  }
+  for (const node of $$("[data-set],[data-reading]")) {
+    const on = node.dataset.set ? mine.kept.includes(node.dataset.set) : mine.choose === node.dataset.reading;
+    const button = node.querySelector(".keep"), [off, chosen, hint] = button.dataset.words.split("|");
+    node.classList.toggle("kept", on);
+    button.setAttribute("aria-pressed", on);
+    button.dataset.tip = `${on ? "Undo" : hint}|K`;
+    button.lastChild.textContent = on ? chosen : off;
+  }
+  for (const node of $$("[data-tab]")) {
+    const on = mine.kept.includes(node.dataset.tab);
+    node.querySelector("svg")?.remove();
+    if (on) node.append(svg("check"));
+  }
+  for (const node of $$("[data-gap]")) {
+    const gap = boot.step.gaps.find(gap => gap.need === node.dataset.gap), way = wayOf(gap), n = gap.pictures.filter(id => mine.v[id] === 1).length;
+    node.dataset.is = way;
+    for (const button of node.querySelectorAll(".way")) button.setAttribute("aria-pressed", button.dataset.way === way);
+    node.querySelector(".way span:last-child").textContent = n ? count(n, "picture liked", "pictures liked") : hasSaid(gap) && way === "mine" ? "In your own words" : WAYS.mine[1];
+    node.querySelector(".tell>input").placeholder = n && way === "mine" ? "Anything to add? Optional" : way === "again" && !gap.shares?.length ? "Say it your way" : WAYS[way][2];
+  }
+  for (const node of $$("[data-need]")) {
+    const need = boot.needs.find(need => need.id === node.dataset.need), done = decided(need);
+    node.dataset.done = done;
+    node.setAttribute("aria-label", `${gapOf(need)?.name ?? need.name}, ${gapOf(need) && isAgain(gapOf(need)) ? "your agent finds new pictures" : (gapOf(need) ? isLeft(gapOf(need)) : need.state === "left") ? "left to your agent" : done ? "decided" : "still open"}`);
+  }
+  if (large) big.querySelectorAll("[data-v]").forEach(button => button.setAttribute("aria-pressed", +button.dataset.v === (mine.v[large.dataset.id] || 0)));
+  dock();
+}
+const canGoBack = () => (view === "step" ? (boot.kind === "whys" && page > 0) || (LIVE && !!boot.back) : view === "waiting" || view === "copy");
+function render() {
+  seeing.disconnect();
+  document.body.dataset.screen = view;
+  document.body.dataset.step = view === "step" ? boot.kind : "sent";
+  $("#title").setAttribute("aria-live", view === "waiting" ? "polite" : "off");
+  $("#back").hidden = !canGoBack();
+  main.replaceChildren(...SCREENS[view]().filter(Boolean));
+  strips();
+  const words = $(".words"), single = words && !words.closest(".set");
+  if (single) words.append(dockBar);
+  else $(".wrap").after(dockBar);
+  paint();
+  if (view === "done") showOutcome();
+  showNews();
+  document.title = tabTitle();
+}
+function turn(then = () => {}) {
+  clearTimeout(waitTimer);
+  closePop();
+  tip.hidePopover();
+  if (big.open) {
+    // Its picture belongs to the page that goes away, so what they press there would reach nobody.
+    document.body.append(pop, tip);
+    big.close();
+    large = null;
+    hiding = false;
+  }
+  current = null;
+  const swap = () => {
+    render();
+    if (!failures) alertBar.hidden = true;
+    scrollTo(0, 0);
+    $("#title").focus({ preventScroll: true });
+    then();
+  };
+  if (document.startViewTransition && !calm.matches) settle(document.startViewTransition(swap));
+  else swap();
+}
+
+/* Keys */
+document.addEventListener("keydown", event => {
+  if (event.metaKey || event.ctrlKey || event.altKey || event.target.closest("input,textarea,.pop")) return;
+  const node = large || current, key = event.key.toLowerCase();
+  if (large && (key === " " || key === "escape")) {
+    event.preventDefault();
+    return hideLarge();
+  }
+  if (key === " " && node && document.activeElement.classList.contains("shot")) {
+    event.preventDefault();
+    return showLarge(node);
+  }
+  if ((key === "l" || key === "d") && node && "votes" in node.dataset) {
+    event.preventDefault();
+    const value = key === "l" ? 1 : -1;
+    return vote(node.dataset.id, value, (large ? big : node).querySelector(`[data-v="${value}"]`));
+  }
+  if (key === "k" && node && !large) return node.closest(".set")?.querySelector(".keep")?.click();
+  if (boot.kind === "prototypes" && view === "step" && /^[1-9]$/.test(key)) return $$("[data-tab]").find(tab => tab.textContent === key)?.click();
+  if (key === "k" && boot.kind === "prototypes" && shown >= 0) return $(".proto .keep")?.click();
+  if (key === "arrowright" || key === "arrowleft") {
+    const cards = $$(".card");
+    if (!cards.length) return;
+    event.preventDefault();
+    const at = Math.max(0, Math.min(cards.length - 1, cards.indexOf(node) + (key === "arrowright" ? 1 : -1)));
+    if (large) return fillLarge(cards[at]);
+    current = cards[at];
+    current.querySelector("button").focus();
+  }
+});
+
+$("#back").append(svg("back"));
+$("#back").onclick = back;
+$("#theme").append(svg("theme"));
+$("#theme").onclick = () => {
+  const root = document.documentElement;
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  stored.set("taste-theme", root.dataset.theme);
+};
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change", event => {
+  if (!stored.get("taste-theme")) document.documentElement.dataset.theme = event.matches ? "dark" : "light";
+});
+addEventListener("focus", () => {
+  unread = false;
+  document.title = tabTitle();
+});
+addEventListener("online", () => { if (unsaved.size) send(); });
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) return unsaved.size && send();
+  if (queued) present(queued);
+});
+addEventListener("pagehide", () => { for (const [n, choices] of unsaved) ask(() => post(n, choices, { keepalive: true })); });
+addEventListener("beforeunload", event => { if (failures) event.preventDefault(); });
+
+begin(opened);
+render();
+if (LIVE && view !== "done") connect();
+</script>
+</body>
+</html>
