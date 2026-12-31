@@ -49,7 +49,18 @@ export function writeText(path, text, mode) {
   mkdirSync(dirname(path), { recursive: true });
   const temp = `${path}.${process.pid}.${randomBytes(3).toString("hex")}.tmp`;
   writeFileSync(temp, text, mode ? { mode } : undefined);
-  renameSync(temp, path);
+  // Windows refuses while another program has the old file open, which lasts a moment.
+  for (let tries = 1; ; tries++) {
+    try {
+      return renameSync(temp, path);
+    } catch (error) {
+      if (process.platform !== "win32" || tries === 40 || !["EPERM", "EACCES", "EBUSY"].includes(error.code)) {
+        rmSync(temp, { force: true });
+        throw error;
+      }
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 25);
+    }
+  }
 }
 export const writeJson = (path, data, mode) => writeText(path, JSON.stringify(data, null, 2) + "\n", mode);
 export function readJson(path, fallback) {
