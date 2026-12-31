@@ -77,14 +77,24 @@ export function makeProject(t, env = {}) {
   };
 
   t.after(async () => {
+    const pids = [...running].map(({ pid }) => pid);
     for (const child of running) child.kill("SIGKILL");
     const store = join(root, ".taste");
     const folders = existsSync(store) ? readdirSync(store).filter(name => name.startsWith("session-")) : [];
     for (const name of folders) {
       const server = serverOf(Number(name.slice(8)));
-      if (server) stop(server.pid, "SIGKILL");
+      if (server) stop(server.pid, "SIGKILL"), pids.push(server.pid);
     }
-    rmSync(base, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 });
+    // Windows keeps a folder until the last program working in it is gone, and a moment longer.
+    await until(() => !pids.some(pid => pid && isAlive(pid)), "everything to stop");
+    for (let tries = 1; ; tries++) {
+      try {
+        return rmSync(base, { recursive: true, force: true });
+      } catch (error) {
+        if (tries === 50) throw error;
+        await new Promise(resolve => setTimeout(resolve, 100));
+      }
+    }
   });
 
   const project = {
