@@ -4,9 +4,7 @@
 
 **Start with a feeling. Your agent finds references, you keep what feels right, and it builds from that.**
 
-![A focus timer: a dark room with one long tank of water plants. A beam of light crosses it, and one line reads "14 of 25 min".](docs/pictures/timer.jpg)
-
-This focus timer started as one request, for something quiet and a little wild. Nobody mentioned a fish tank.
+![The Design References website. Three old pictures on a white page, each with one part cut out and set beside it: the lightning from a Hokusai print, one horse from a sheet of photographs, and the lettering from a book cover.](docs/pictures/website.png)
 
 ```sh
 npx skills add yulunRyanw/design-references -g
@@ -61,4 +59,4 @@ This is an early version. It works from start to finish in Claude Code on a Mac,
 
 ## License
 
-[MIT](LICENSE). The photos on this page are by Simon Infanger, Declan Sun and Polina Kuzovkova on Unsplash, and Cihan Yüce, Arun Photospot and Mitch Oram on Pexels.
+[MIT](LICENSE). The pictures at the top are by Katsushika Hokusai, Eadweard Muybridge and William Nicholson, all in the public domain. The photos further down are by Simon Infanger, Declan Sun and Polina Kuzovkova on Unsplash, and Cihan Yüce, Arun Photospot and Mitch Oram on Pexels.

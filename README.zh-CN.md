@@ -4,9 +4,7 @@
 
 **说一种感觉，agent 去找参考。你留下对味的，它照着做。**
 
-![一个专注计时器：黑暗的房间里有一缸长长的水草，一束光正从缸里穿过，墙上只有一行字「14 of 25 min」。](docs/pictures/timer.jpg)
-
-这个专注计时器，一开始只有一句要求：安静，又有点野。从头到尾，没人提过鱼缸。
+![Design References 的网站。白色页面上有三张老图片，每张都有一部分被取出来放在旁边：北斋版画里的闪电、一组连续照片里的一匹马、一本书封面上的字。](docs/pictures/website.zh-CN.png)
 
 ```sh
 npx skills add yulunRyanw/design-references -g
@@ -61,4 +59,4 @@ npx skills add yulunRyanw/design-references -g
 
 ## 许可
 
-[MIT](LICENSE)。本页照片来自 Unsplash 的 Simon Infanger、Declan Sun、Polina Kuzovkova，以及 Pexels 的 Cihan Yüce、Arun Photospot、Mitch Oram。
+[MIT](LICENSE)。顶部图片出自葛饰北斋、埃德沃德·迈布里奇和威廉·尼科尔森，都已进入公有领域。下面的照片来自 Unsplash 的 Simon Infanger、Declan Sun、Polina Kuzovkova，以及 Pexels 的 Cihan Yüce、Arun Photospot、Mitch Oram。
